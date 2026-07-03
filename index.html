@@ -853,8 +853,102 @@
 
 
 
+<style>
+    /* Prevent background document jumping on card clicks */
+    .lightbox-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(8, 8, 8, 0.98);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 9999;
+        
+        /* Hidden state setup */
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        
+        /* Smooth transitions */
+        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease;
+        
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-<section id="our-work" class="py-24 max-w-7xl mx-auto px-6 css-portfolio">
+    /* Active Target Lightbox State Trigger */
+    .lightbox-overlay:target {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+    }
+
+    /* Lightbox Content Layout Adjustments */
+    .lightbox-content {
+        position: relative;
+        width: 100%;
+        max-w: 5xl;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: -12px;
+        right: 32px;
+        color: rgba(255, 255, 255, 0.4);
+        font-size: 20px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: all 0.3s ease;
+        z-index: 10000;
+    }
+    
+    .lightbox-close:hover {
+        color: #f3a517;
+        background: rgba(243, 165, 23, 0.1);
+        border-color: rgba(243, 165, 23, 0.3);
+        transform: rotate(90deg);
+    }
+
+    /* Pure CSS Portfolio Filtering Logic Hooks */
+    #filter-all:checked ~ .portfolio-grid .group { display: flex; }
+    #filter-tech:checked ~ .portfolio-grid .group { display: none; }
+    #filter-tech:checked ~ .portfolio-grid .item-tech { display: flex; }
+    #filter-retail:checked ~ .portfolio-grid .group { display: none; }
+    #filter-retail:checked ~ .portfolio-grid .item-retail { display: flex; }
+    #filter-education:checked ~ .portfolio-grid .group { display: none; }
+    #filter-education:checked ~ .portfolio-grid .item-education { display: flex; }
+    #filter-governance:checked ~ .portfolio-grid .group { display: none; }
+    #filter-governance:checked ~ .portfolio-grid .item-governance { display: flex; }
+    #filter-hospitality:checked ~ .portfolio-grid .group { display: none; }
+    #filter-hospitality:checked ~ .portfolio-grid .item-hospitality { display: flex; }
+
+    /* Filter Menu Label Active Styles Dynamic Highlighting */
+    #filter-all:checked ~ div .filter-labels .lbl-all,
+    #filter-tech:checked ~ div .filter-labels .lbl-tech,
+    #filter-retail:checked ~ div .filter-labels .lbl-retail,
+    #filter-education:checked ~ div .filter-labels .lbl-education,
+    #filter-governance:checked ~ div .filter-labels .lbl-governance,
+    #filter-hospitality:checked ~ div .filter-labels .lbl-hospitality {
+        border-color: #f3a517;
+        color: #f3a517;
+        background-color: rgba(243, 165, 23, 0.08);
+    }
+</style>
+
+<section id="our-work" class="py-28 max-w-7xl mx-auto px-6 css-portfolio relative font-sans">
     
     <input type="radio" name="p-filter" id="filter-all" checked class="hidden">
     <input type="radio" name="p-filter" id="filter-tech" class="hidden">
@@ -863,201 +957,213 @@
     <input type="radio" name="p-filter" id="filter-governance" class="hidden">
     <input type="radio" name="p-filter" id="filter-hospitality" class="hidden">
 
-    <div class="mb-12 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
-        <div class="max-w-xl">
-            <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4 text-inherit">Case Portfolios</h2>
-            <p class="text-sm opacity-70">A deep-dive look into our high-converting web applications, client dashboards, and dynamic digital architecture setups.</p>
+    <div class="mb-16 flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-b border-neutral-200/10 dark:border-neutral-800/60 pb-10">
+        <div class="max-w-2xl">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="w-2 h-2 rounded-full bg-[#f3a517] animate-pulse"></span>
+                <span class="text-[11px] uppercase tracking-[0.25em] font-bold text-[#f3a517]">Selected Works</span>
+            </div>
+            <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight text-neutral-900 dark:text-white mb-5 leading-none">Case Portfolios</h2>
+            <p class="text-sm md:text-base text-neutral-500 dark:text-neutral-400 font-medium max-w-xl leading-relaxed">A deep-dive look into our high-converting web applications, client dashboards, and dynamic digital architecture setups.</p>
         </div>
         
-        <div class="flex flex-wrap gap-2 text-[10px] uppercase tracking-widest font-bold filter-labels">
-            <label for="filter-all" class="lbl-all px-5 py-2.5 rounded-full border border-neutral-200/40 cursor-pointer transition-all select-none">All Projects</label>
-            <label for="filter-tech" class="lbl-tech px-5 py-2.5 rounded-full border border-neutral-200/40 cursor-pointer transition-all select-none">Tech & Startups</label>
-            <label for="filter-retail" class="lbl-retail px-5 py-2.5 rounded-full border border-neutral-200/40 cursor-pointer transition-all select-none">E-Commerce</label>
-            <label for="filter-education" class="lbl-education px-5 py-2.5 rounded-full border border-neutral-200/40 cursor-pointer transition-all select-none">Education</label>
-            <label for="filter-governance" class="lbl-governance px-5 py-2.5 rounded-full border border-neutral-200/40 cursor-pointer transition-all select-none">Governance</label>
-            <label for="filter-hospitality" class="lbl-hospitality px-5 py-2.5 rounded-full border border-neutral-200/40 cursor-pointer transition-all select-none">Hospitality</label>
+        <div class="flex flex-wrap gap-2 text-[10px] uppercase tracking-widest font-extrabold filter-labels">
+            <label for="filter-all" class="lbl-all px-6 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 cursor-pointer transition-all duration-300 select-none hover:bg-neutral-50 dark:hover:bg-neutral-900">All Projects</label>
+            <label for="filter-tech" class="lbl-tech px-6 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 cursor-pointer transition-all duration-300 select-none hover:bg-neutral-50 dark:hover:bg-neutral-900">Tech & Startups</label>
+            <label for="filter-retail" class="lbl-retail px-6 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 cursor-pointer transition-all duration-300 select-none hover:bg-neutral-50 dark:hover:bg-neutral-900">E-Commerce</label>
+            <label for="filter-education" class="lbl-education px-6 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 cursor-pointer transition-all duration-300 select-none hover:bg-neutral-50 dark:hover:bg-neutral-900">Education</label>
+            <label for="filter-governance" class="lbl-governance px-6 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 cursor-pointer transition-all duration-300 select-none hover:bg-neutral-50 dark:hover:bg-neutral-900">Governance</label>
+            <label for="filter-hospitality" class="lbl-hospitality px-6 py-3 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 cursor-pointer transition-all duration-300 select-none hover:bg-neutral-50 dark:hover:bg-neutral-900">Hospitality</label>
         </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 portfolio-grid">
         
-        <a href="#work-lightbox-1" class="item-hospitality group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:bg-neutral-900 dark:border-neutral-800/80 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#f3a517]/40">
+        <a href="#work-lightbox-1" class="item-hospitality group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:bg-neutral-950 dark:border-neutral-900 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#f3a517]/5 hover:border-[#f3a517]/30">
             <div>
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900/10">
-                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjzgH3L3e_7N6UOlR7-2Ye0FOR0Lt2ZVnROdUC7Bi-ZTCpPrD0N5D2ON1BFHcBf4wBxYdzhE3MCHfWqI2bx7Uxh8Ppw0jbMxUALd_oseolGf5f2aD87cB2duniZb8Q3D54uqdWafyrWMvJSDUjwI59p7V5mezfEXBVxLJX12zF1dI2Aljyyk9gsg-MXEnKd=w640-h362" alt="Premium Cafe UI Interface Rendering" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[#f3a517] text-neutral-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-expand"></i></div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjzgH3L3e_7N6UOlR7-2Ye0FOR0Lt2ZVnROdUC7Bi-ZTCpPrD0N5D2ON1BFHcBf4wBxYdzhE3MCHfWqI2bx7Uxh8Ppw0jbMxUALd_oseolGf5f2aD87cB2duniZb8Q3D54uqdWafyrWMvJSDUjwI59p7V5mezfEXBVxLJX12zF1dI2Aljyyk9gsg-MXEnKd=w640-h362" alt="Premium Cafe UI Interface Rendering" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102" loading="lazy">
+                    <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center backdrop-blur-[2px]">
+                        <div class="w-14 h-14 rounded-full bg-white text-neutral-950 flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-all duration-400"><i class="fa-solid fa-expand text-lg"></i></div>
                     </div>
                 </div>
-                <div class="p-6">
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-neutral-200/60 dark:border-neutral-800 bg-neutral-500/5">Hospitality UI</span>
-                    <h3 class="text-xl font-black uppercase tracking-tight mt-4 leading-tight group-hover:text-[#f3a517] transition-colors">Premium Cafe Digital Experience</h3>
+                <div class="p-7">
+                    <span class="text-[9px] font-mono font-extrabold tracking-wider px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase">Hospitality UI</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mt-4 leading-snug text-neutral-900 dark:text-white group-hover:text-[#f3a517] transition-colors duration-300">Premium Cafe Digital Experience</h3>
                 </div>
             </div>
-            <div class="px-6 pb-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/50 flex items-center justify-between text-xs font-semibold opacity-50 group-hover:opacity-100 group-hover:text-[#f3a517] transition-all">
+            <div class="px-7 pb-7 pt-5 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-xs font-bold text-neutral-400 group-hover:text-[#f3a517] transition-colors duration-300">
                 <span class="uppercase tracking-widest text-[10px]">View Analytics Blueprint</span>
-                <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+                <i class="fa-solid fa-arrow-right-long transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
             </div>
         </a>
 
-        <a href="#work-lightbox-2" class="item-governance group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:bg-neutral-900 dark:border-neutral-800/80 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#f3a517]/40">
+        <a href="#work-lightbox-2" class="item-governance group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:bg-neutral-950 dark:border-neutral-900 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#f3a517]/5 hover:border-[#f3a517]/30">
             <div>
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900/10">
-                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgBqvfnl7VZUDExVFJmxdrf3lBgB1DAnFj-SEJwKsxSvkGwJpH2H7MDbxnTA8fh8egis0z8XwLmX1ojnUnNQ7ME-WtF-CmFgwO0tpYP3Q2akE9hmSi9rVh8AHkrQ5doK7mTn0KoQ6WYqt6J6KC4eU_U9B_67JAygS7Caoxdb3ldA3H98mTYeMBR_8kWn7Vp=w640-h290" alt="Voter Search Core Database Panel" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[#f3a517] text-neutral-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-expand"></i></div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgBqvfnl7VZUDExVFJmxdrf3lBgB1DAnFj-SEJwKsxSvkGwJpH2H7MDbxnTA8fh8egis0z8XwLmX1ojnUnNQ7ME-WtF-CmFgwO0tpYP3Q2akE9hmSi9rVh8AHkrQ5doK7mTn0KoQ6WYqt6J6KC4eU_U9B_67JAygS7Caoxdb3ldA3H98mTYeMBR_8kWn7Vp=w640-h290" alt="Voter Search Core Database Panel" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102" loading="lazy">
+                    <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center backdrop-blur-[2px]">
+                        <div class="w-14 h-14 rounded-full bg-white text-neutral-950 flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-all duration-400"><i class="fa-solid fa-expand text-lg"></i></div>
                     </div>
                 </div>
-                <div class="p-6">
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-neutral-200/60 dark:border-neutral-800 bg-neutral-500/5">Local Voter Search</span>
-                    <h3 class="text-xl font-black uppercase tracking-tight mt-4 leading-tight group-hover:text-[#f3a517] transition-colors">Political Data Management Platform</h3>
+                <div class="p-7">
+                    <span class="text-[9px] font-mono font-extrabold tracking-wider px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase">Local Voter Search</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mt-4 leading-snug text-neutral-900 dark:text-white group-hover:text-[#f3a517] transition-colors duration-300">Political Data Management Platform</h3>
                 </div>
             </div>
-            <div class="px-6 pb-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/50 flex items-center justify-between text-xs font-semibold opacity-50 group-hover:opacity-100 group-hover:text-[#f3a517] transition-all">
+            <div class="px-7 pb-7 pt-5 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-xs font-bold text-neutral-400 group-hover:text-[#f3a517] transition-colors duration-300">
                 <span class="uppercase tracking-widest text-[10px]">View Analytics Blueprint</span>
-                <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+                <i class="fa-solid fa-arrow-right-long transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
             </div>
         </a>
 
-        <a href="#work-lightbox-3" class="item-tech group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:bg-neutral-900 dark:border-neutral-800/80 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#f3a517]/40">
+        <a href="#work-lightbox-3" class="item-tech group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:bg-neutral-950 dark:border-neutral-900 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#f3a517]/5 hover:border-[#f3a517]/30">
             <div>
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900/10">
-                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjljRi_cgOkAgH_lH-pgShcSzitnX9zY9W4qPyYbZHMyaoWaWQoy_9PSa2ldokkxWX8omrAEX_Z1f4zvTzl7sg1hdV0KigKYTGs9NEPQI6-UWm6b5aN9gdUl9lcaQ63jcn-dKpris9eweUxou3gXDfmq8_rk0xrR5JxNb-cqNjixlvwgL_nkuHPXIcOgwLT=w640-h358" alt="High Scale Cloud SaaS Architecture" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[#f3a517] text-neutral-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-expand"></i></div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjljRi_cgOkAgH_lH-pgShcSzitnX9zY9W4qPyYbZHMyaoWaWQoy_9PSa2ldokkxWX8omrAEX_Z1f4zvTzl7sg1hdV0KigKYTGs9NEPQI6-UWm6b5aN9gdUl9lcaQ63jcn-dKpris9eweUxou3gXDfmq8_rk0xrR5JxNb-cqNjixlvwgL_nkuHPXIcOgwLT=w640-h358" alt="High Scale Cloud SaaS Architecture" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102" loading="lazy">
+                    <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center backdrop-blur-[2px]">
+                        <div class="w-14 h-14 rounded-full bg-white text-neutral-950 flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-all duration-400"><i class="fa-solid fa-expand text-lg"></i></div>
                     </div>
                 </div>
-                <div class="p-6">
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-neutral-200/60 dark:border-neutral-800 bg-neutral-500/5">Startup Architecture</span>
-                    <h3 class="text-xl font-black uppercase tracking-tight mt-4 leading-tight group-hover:text-[#f3a517] transition-colors">High-Scale Tech Infrastructure Site</h3>
+                <div class="p-7">
+                    <span class="text-[9px] font-mono font-extrabold tracking-wider px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase">Startup Architecture</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mt-4 leading-snug text-neutral-900 dark:text-white group-hover:text-[#f3a517] transition-colors duration-300">High-Scale Tech Infrastructure Site</h3>
                 </div>
             </div>
-            <div class="px-6 pb-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/50 flex items-center justify-between text-xs font-semibold opacity-50 group-hover:opacity-100 group-hover:text-[#f3a517] transition-all">
+            <div class="px-7 pb-7 pt-5 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-xs font-bold text-neutral-400 group-hover:text-[#f3a517] transition-colors duration-300">
                 <span class="uppercase tracking-widest text-[10px]">View Analytics Blueprint</span>
-                <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+                <i class="fa-solid fa-arrow-right-long transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
             </div>
         </a>
 
-        <a href="#work-lightbox-4" class="item-retail group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:bg-neutral-900 dark:border-neutral-800/80 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#f3a517]/40">
+        <a href="#work-lightbox-4" class="item-retail group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:bg-neutral-950 dark:border-neutral-900 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#f3a517]/5 hover:border-[#f3a517]/30">
             <div>
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900/10">
-                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEggJanp2oX5WPBn3tHcJAoavjjCVg1EN0GCWSHKAROm2DmjNAu80GrPOgHHVmukw1T9xLhTPMTX6pJhAmqlm9gJpftfNf8zIQkl7pBBaNy9HbRr6pKKAb6lgELVSD-mmQGfNjjMlFij5rd4nj4QmKgWZMn4pQUC5QoKJ24sA_X3p7gvkBiQc-Jk_QwDDpNc=w640-h362" alt="E-Commerce B2B Engine System" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[#f3a517] text-neutral-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-expand"></i></div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEggJanp2oX5WPBn3tHcJAoavjjCVg1EN0GCWSHKAROm2DmjNAu80GrPOgHHVmukw1T9xLhTPMTX6pJhAmqlm9gJpftfNf8zIQkl7pBBaNy9HbRr6pKKAb6lgELVSD-mmQGfNjjMlFij5rd4nj4QmKgWZMn4pQUC5QoKJ24sA_X3p7gvkBiQc-Jk_QwDDpNc=w640-h362" alt="E-Commerce B2B Engine System" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102" loading="lazy">
+                    <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center backdrop-blur-[2px]">
+                        <div class="w-14 h-14 rounded-full bg-white text-neutral-950 flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-all duration-400"><i class="fa-solid fa-expand text-lg"></i></div>
                     </div>
                 </div>
-                <div class="p-6">
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-neutral-200/60 dark:border-neutral-800 bg-neutral-500/5">E-Commerce Suite</span>
-                    <h3 class="text-xl font-black uppercase tracking-tight mt-4 leading-tight group-hover:text-[#f3a517] transition-colors">Multivendor Marketplace Ecosystem</h3>
+                <div class="p-7">
+                    <span class="text-[9px] font-mono font-extrabold tracking-wider px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase">E-Commerce Suite</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mt-4 leading-snug text-neutral-900 dark:text-white group-hover:text-[#f3a517] transition-colors duration-300">Multivendor Marketplace Ecosystem</h3>
                 </div>
             </div>
-            <div class="px-6 pb-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/50 flex items-center justify-between text-xs font-semibold opacity-50 group-hover:opacity-100 group-hover:text-[#f3a517] transition-all">
+            <div class="px-7 pb-7 pt-5 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-xs font-bold text-neutral-400 group-hover:text-[#f3a517] transition-colors duration-300">
                 <span class="uppercase tracking-widest text-[10px]">View Analytics Blueprint</span>
-                <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+                <i class="fa-solid fa-arrow-right-long transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
             </div>
         </a>
 
-        <a href="#work-lightbox-5" class="item-retail group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:bg-neutral-900 dark:border-neutral-800/80 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#f3a517]/40">
+        <a href="#work-lightbox-5" class="item-retail group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:bg-neutral-950 dark:border-neutral-900 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#f3a517]/5 hover:border-[#f3a517]/30">
             <div>
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900/10">
-                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgqGyGE0h0cdrF8Ok8AAta2i1ydZrrTKSzxrtiwtD8Gz1Evx2fnsy5gOQVybnsuwws5XUtcqeAUcMSVZClldWSo6RP-XMxCK0UG0jVIsHY73xvvBWd6kfpKu-ugkWVbZ5NDRaySArBF2KrH9Di_iMTyQBQKhPEOmw9qlCKq2dcykGuO1Av_ovBMJuob7lOW=w640-h358" alt="Premium Apparel Catalog Engine" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[#f3a517] text-neutral-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-expand"></i></div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgqGyGE0h0cdrF8Ok8AAta2i1ydZrrTKSzxrtiwtD8Gz1Evx2fnsy5gOQVybnsuwws5XUtcqeAUcMSVZClldWSo6RP-XMxCK0UG0jVIsHY73xvvBWd6kfpKu-ugkWVbZ5NDRaySArBF2KrH9Di_iMTyQBQKhPEOmw9qlCKq2dcykGuO1Av_ovBMJuob7lOW=w640-h358" alt="Premium Apparel Catalog Engine" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102" loading="lazy">
+                    <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center backdrop-blur-[2px]">
+                        <div class="w-14 h-14 rounded-full bg-white text-neutral-950 flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-all duration-400"><i class="fa-solid fa-expand text-lg"></i></div>
                     </div>
                 </div>
-                <div class="p-6">
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-neutral-200/60 dark:border-neutral-800 bg-neutral-500/5">Apparel Platform</span>
-                    <h3 class="text-xl font-black uppercase tracking-tight mt-4 leading-tight group-hover:text-[#f3a517] transition-colors">Premium Clothing Retail Framework</h3>
+                <div class="p-7">
+                    <span class="text-[9px] font-mono font-extrabold tracking-wider px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase">Apparel Platform</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mt-4 leading-snug text-neutral-900 dark:text-white group-hover:text-[#f3a517] transition-colors duration-300">Premium Clothing Retail Framework</h3>
                 </div>
             </div>
-            <div class="px-6 pb-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/50 flex items-center justify-between text-xs font-semibold opacity-50 group-hover:opacity-100 group-hover:text-[#f3a517] transition-all">
+            <div class="px-7 pb-7 pt-5 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-xs font-bold text-neutral-400 group-hover:text-[#f3a517] transition-colors duration-300">
                 <span class="uppercase tracking-widest text-[10px]">View Analytics Blueprint</span>
-                <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+                <i class="fa-solid fa-arrow-right-long transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
             </div>
         </a>
 
-        <a href="#work-lightbox-6" class="item-education group relative overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:bg-neutral-900 dark:border-neutral-800/80 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#f3a517]/40">
+        <a href="#work-lightbox-6" class="item-education group relative overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:bg-neutral-950 dark:border-neutral-900 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#f3a517]/5 hover:border-[#f3a517]/30">
             <div>
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900/10">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLA9nFOVT15Z_y_pCsaC5whuMAVMrtfujsLPl343B63s6Igzl0m4xbX9Gs98YzIu9BY20FEj7mbvXCnmRnJnowchkcgyC7VG09O-Lj0iQes8EtCM4VXBzjSw5__LEhJ0sgAGPlVpFepQ2dbSD6yVHiLdrqeMaCI6A5lkz7QG5NELw9nHoMkhHuunj2DJo0/w640-h288/esakshak%20website.png" alt="e-Saksham Offline First Portal Interface" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-neutral-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <div class="w-12 h-12 rounded-full bg-[#f3a517] text-neutral-950 flex items-center justify-center shadow-lg"><i class="fa-solid fa-expand"></i></div>
+                <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLA9nFOVT15Z_y_pCsaC5whuMAVMrtfujsLPl343B63s6Igzl0m4xbX9Gs98YzIu9BY20FEj7mbvXCnmRnJnowchkcgyC7VG09O-Lj0iQes8EtCM4VXBzjSw5__LEhJ0sgAGPlVpFepQ2dbSD6yVHiLdrqeMaCI6A5lkz7QG5NELw9nHoMkhHuunj2DJo0/w640-h288/esakshak%20website.png" alt="e-Saksham Offline First Portal Interface" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102" loading="lazy">
+                    <div class="absolute inset-0 bg-neutral-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center backdrop-blur-[2px]">
+                        <div class="w-14 h-14 rounded-full bg-white text-neutral-950 flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-all duration-400"><i class="fa-solid fa-expand text-lg"></i></div>
                     </div>
                 </div>
-                <div class="p-6">
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full border border-neutral-200/60 dark:border-neutral-800 bg-neutral-500/5">Rural LMS System</span>
-                    <h3 class="text-xl font-black uppercase tracking-tight mt-4 leading-tight group-hover:text-[#f3a517] transition-colors">e-Saksham Low-Connectivity Platform</h3>
+                <div class="p-7">
+                    <span class="text-[9px] font-mono font-extrabold tracking-wider px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 uppercase">Rural LMS System</span>
+                    <h3 class="text-2xl font-black uppercase tracking-tight mt-4 leading-snug text-neutral-900 dark:text-white group-hover:text-[#f3a517] transition-colors duration-300">e-Saksham Low-Connectivity Platform</h3>
                 </div>
             </div>
-            <div class="px-6 pb-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/50 flex items-center justify-between text-xs font-semibold opacity-50 group-hover:opacity-100 group-hover:text-[#f3a517] transition-all">
+            <div class="px-7 pb-7 pt-5 border-t border-neutral-100 dark:border-neutral-900 flex items-center justify-between text-xs font-bold text-neutral-400 group-hover:text-[#f3a517] transition-colors duration-300">
                 <span class="uppercase tracking-widest text-[10px]">View Analytics Blueprint</span>
-                <i class="fa-solid fa-arrow-right-long transition-transform group-hover:translate-x-1"></i>
+                <i class="fa-solid fa-arrow-right-long transform transition-transform duration-300 group-hover:translate-x-1.5"></i>
             </div>
         </a>
 
     </div>
 
     <div id="work-lightbox-1" class="lightbox-overlay">
-        <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
         <div class="lightbox-content">
-            <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl max-h-[72vh] bg-black">
-                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjzgH3L3e_7N6UOlR7-2Ye0FOR0Lt2ZVnROdUC7Bi-ZTCpPrD0N5D2ON1BFHcBf4wBxYdzhE3MCHfWqI2bx7Uxh8Ppw0jbMxUALd_oseolGf5f2aD87cB2duniZb8Q3D54uqdWafyrWMvJSDUjwI59p7V5mezfEXBVxLJX12zF1dI2Aljyyk9gsg-MXEnKd=w640-h362" class="max-h-[68vh] object-contain mx-auto">
+            <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
+            <div class="rounded-2xl overflow-hidden border border-neutral-200/10 dark:border-neutral-800 shadow-2xl max-h-[75vh] bg-neutral-950 p-2">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjzgH3L3e_7N6UOlR7-2Ye0FOR0Lt2ZVnROdUC7Bi-ZTCpPrD0N5D2ON1BFHcBf4wBxYdzhE3MCHfWqI2bx7Uxh8Ppw0jbMxUALd_oseolGf5f2aD87cB2duniZb8Q3D54uqdWafyrWMvJSDUjwI59p7V5mezfEXBVxLJX12zF1dI2Aljyyk9gsg-MXEnKd=w640-h362" class="max-h-[70vh] w-auto object-contain mx-auto rounded-xl">
             </div>
-            <h4 class="text-white text-xl font-black uppercase tracking-tight text-center">Premium Cafe Digital Experience</h4>
+            <h4 class="text-neutral-900 dark:text-white text-xl font-bold uppercase tracking-tight text-center mt-3">Premium Cafe Digital Experience</h4>
         </div>
     </div>
 
     <div id="work-lightbox-2" class="lightbox-overlay">
-        <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
         <div class="lightbox-content">
-            <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl max-h-[72vh] bg-black">
-                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgBqvfnl7VZUDExVFJmxdrf3lBgB1DAnFj-SEJwKsxSvkGwJpH2H7MDbxnTA8fh8egis0z8XwLmX1ojnUnNQ7ME-WtF-CmFgwO0tpYP3Q2akE9hmSi9rVh8AHkrQ5doK7mTn0KoQ6WYqt6J6KC4eU_U9B_67JAygS7Caoxdb3ldA3H98mTYeMBR_8kWn7Vp=w640-h290" class="max-h-[68vh] object-contain mx-auto">
+            <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
+            <div class="rounded-2xl overflow-hidden border border-neutral-200/10 dark:border-neutral-800 shadow-2xl max-h-[75vh] bg-neutral-950 p-2">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgBqvfnl7VZUDExVFJmxdrf3lBgB1DAnFj-SEJwKsxSvkGwJpH2H7MDbxnTA8fh8egis0z8XwLmX1ojnUnNQ7ME-WtF-CmFgwO0tpYP3Q2akE9hmSi9rVh8AHkrQ5doK7mTn0KoQ6WYqt6J6KC4eU_U9B_67JAygS7Caoxdb3ldA3H98mTYeMBR_8kWn7Vp=w640-h290" class="max-h-[70vh] w-auto object-contain mx-auto rounded-xl">
             </div>
-            <h4 class="text-white text-xl font-black uppercase tracking-tight text-center">Political Data Management Platform</h4>
+            <h4 class="text-neutral-900 dark:text-white text-xl font-bold uppercase tracking-tight text-center mt-3">Political Data Management Platform</h4>
         </div>
     </div>
 
     <div id="work-lightbox-3" class="lightbox-overlay">
-        <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
         <div class="lightbox-content">
-            <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl max-h-[72vh] bg-black">
-                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjljRi_cgOkAgH_lH-pgShcSzitnX9zY9W4qPyYbZHMyaoWaWQoy_9PSa2ldokkxWX8omrAEX_Z1f4zvTzl7sg1hdV0KigKYTGs9NEPQI6-UWm6b5aN9gdUl9lcaQ63jcn-dKpris9eweUxou3gXDfmq8_rk0xrR5JxNb-cqNjixlvwgL_nkuHPXIcOgwLT=w640-h358" class="max-h-[68vh] object-contain mx-auto">
+            <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
+            <div class="rounded-2xl overflow-hidden border border-neutral-200/10 dark:border-neutral-800 shadow-2xl max-h-[75vh] bg-neutral-950 p-2">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEjljRi_cgOkAgH_lH-pgShcSzitnX9zY9W4qPyYbZHMyaoWaWQoy_9PSa2ldokkxWX8omrAEX_Z1f4zvTzl7sg1hdV0KigKYTGs9NEPQI6-UWm6b5aN9gdUl9lcaQ63jcn-dKpris9eweUxou3gXDfmq8_rk0xrR5JxNb-cqNjixlvwgL_nkuHPXIcOgwLT=w640-h358" class="max-h-[70vh] w-auto object-contain mx-auto rounded-xl">
             </div>
-            <h4 class="text-white text-xl font-black uppercase tracking-tight text-center">High-Scale Tech Infrastructure Site</h4>
+            <h4 class="text-neutral-900 dark:text-white text-xl font-bold uppercase tracking-tight text-center mt-3">High-Scale Tech Infrastructure Site</h4>
         </div>
     </div>
 
     <div id="work-lightbox-4" class="lightbox-overlay">
-        <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
         <div class="lightbox-content">
-            <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl max-h-[72vh] bg-black">
-                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEggJanp2oX5WPBn3tHcJAoavjjCVg1EN0GCWSHKAROm2DmjNAu80GrPOgHHVmukw1T9xLhTPMTX6pJhAmqlm9gJpftfNf8zIQkl7pBBaNy9HbRr6pKKAb6lgELVSD-mmQGfNjjMlFij5rd4nj4QmKgWZMn4pQUC5QoKJ24sA_X3p7gvkBiQc-Jk_QwDDpNc=w640-h362" class="max-h-[68vh] object-contain mx-auto">
+            <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
+            <div class="rounded-2xl overflow-hidden border border-neutral-200/10 dark:border-neutral-800 shadow-2xl max-h-[75vh] bg-neutral-950 p-2">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEggJanp2oX5WPBn3tHcJAoavjjCVg1EN0GCWSHKAROm2DmjNAu80GrPOgHHVmukw1T9xLhTPMTX6pJhAmqlm9gJpftfNf8zIQkl7pBBaNy9HbRr6pKKAb6lgELVSD-mmQGfNjjMlFij5rd4nj4QmKgWZMn4pQUC5QoKJ24sA_X3p7gvkBiQc-Jk_QwDDpNc=w640-h362" class="max-h-[70vh] w-auto object-contain mx-auto rounded-xl">
             </div>
-            <h4 class="text-white text-xl font-black uppercase tracking-tight text-center">Multivendor Marketplace Ecosystem</h4>
+            <h4 class="text-neutral-900 dark:text-white text-xl font-bold uppercase tracking-tight text-center mt-3">Multivendor Marketplace Ecosystem</h4>
         </div>
     </div>
 
     <div id="work-lightbox-5" class="lightbox-overlay">
-        <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
         <div class="lightbox-content">
-            <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl max-h-[72vh] bg-black">
-                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgqGyGE0h0cdrF8Ok8AAta2i1ydZrrTKSzxrtiwtD8Gz1Evx2fnsy5gOQVybnsuwws5XUtcqeAUcMSVZClldWSo6RP-XMxCK0UG0jVIsHY73xvvBWd6kfpKu-ugkWVbZ5NDRaySArBF2KrH9Di_iMTyQBQKhPEOmw9qlCKq2dcykGuO1Av_ovBMJuob7lOW=w640-h358" class="max-h-[68vh] object-contain mx-auto">
+            <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
+            <div class="rounded-2xl overflow-hidden border border-neutral-200/10 dark:border-neutral-800 shadow-2xl max-h-[75vh] bg-neutral-950 p-2">
+                <img src="https://blogger.googleusercontent.com/img/a/AVvXsEgqGyGE0h0cdrF8Ok8AAta2i1ydZrrTKSzxrtiwtD8Gz1Evx2fnsy5gOQVybnsuwws5XUtcqeAUcMSVZClldWSo6RP-XMxCK0UG0jVIsHY73xvvBWd6kfpKu-ugkWVbZ5NDRaySArBF2KrH9Di_iMTyQBQKhPEOmw9qlCKq2dcykGuO1Av_ovBMJuob7lOW=w640-h358" class="max-h-[70vh] w-auto object-contain mx-auto rounded-xl">
             </div>
-            <h4 class="text-white text-xl font-black uppercase tracking-tight text-center">Premium Clothing Retail Framework</h4>
+            <h4 class="text-neutral-900 dark:text-white text-xl font-bold uppercase tracking-tight text-center mt-3">Premium Clothing Retail Framework</h4>
         </div>
     </div>
 
     <div id="work-lightbox-6" class="lightbox-overlay">
-        <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
         <div class="lightbox-content">
-            <div class="rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl max-h-[72vh] bg-black">
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLA9nFOVT15Z_y_pCsaC5whuMAVMrtfujsLPl343B63s6Igzl0m4xbX9Gs98YzIu9BY20FEj7mbvXCnmRnJnowchkcgyC7VG09O-Lj0iQes8EtCM4VXBzjSw5__LEhJ0sgAGPlVpFepQ2dbSD6yVHiLdrqeMaCI6A5lkz7QG5NELw9nHoMkhHuunj2DJo0/w640-h288/esakshak%20website.png" class="max-h-[68vh] object-contain mx-auto">
+            <a href="#our-work" class="lightbox-close"><i class="fa-solid fa-x"></i></a>
+            <div class="rounded-2xl overflow-hidden border border-neutral-200/10 dark:border-neutral-800 shadow-2xl max-h-[75vh] bg-neutral-950 p-2">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLA9nFOVT15Z_y_pCsaC5whuMAVMrtfujsLPl343B63s6Igzl0m4xbX9Gs98YzIu9BY20FEj7mbvXCnmRnJnowchkcgyC7VG09O-Lj0iQes8EtCM4VXBzjSw5__LEhJ0sgAGPlVpFepQ2dbSD6yVHiLdrqeMaCI6A5lkz7QG5NELw9nHoMkhHuunj2DJo0/w640-h288/esakshak%20website.png" class="max-h-[70vh] w-auto object-contain mx-auto rounded-xl">
             </div>
-            <h4 class="text-white text-xl font-black uppercase tracking-tight text-center">e-Saksham Low-Connectivity Platform</h4>
+            <h4 class="text-neutral-900 dark:text-white text-xl font-bold uppercase tracking-tight text-center mt-3">e-Saksham Low-Connectivity Platform</h4>
         </div>
     </div>
 
 </section>
+
+
+
+
+
+
+    
+
 
         <!-- Psychological Step-by-Step Architecture -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto mb-14 text-left">
