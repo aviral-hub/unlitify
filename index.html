@@ -936,89 +936,96 @@
 </div>
 
 
-
-<!-- APPLICATION FOOTER LAYER -->
-    <footer class="border-t transition-colors duration-500 font-sans"
-        :class="{ 'bg-brand-dark border-neutral-900 text-white': darkMode, 'bg-brand-bgCustom text-brand-textCustom border-purple-200/40': !darkMode }">
-        <div class="max-w-6xl mx-auto px-6 pt-20 pb-10">
+<!-- FULL-WIDTH APPLICATION FOOTER -->
+    <footer class="w-full border-t transition-colors duration-500 font-sans"
+        :class="{ 'bg-brand-dark border-neutral-900 text-white': darkMode, 'bg-brand-bgCustom text-brand-textCustom border-purple-300/30': !darkMode }">
+        
+        <!-- Main Footer Links Grid Layer -->
+        <div class="w-full px-4 sm:px-8 lg:px-16 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16">
-                <!-- Brand Information Stack -->
-                <div class="lg:col-span-5 space-y-6">
-                    <div class="flex items-center h-9">
-                        <!-- Theme Adaptive Responsive Logo Asset -->
-                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7bMxNwa7Ncov8MjMwEm0k6aBobtyDqe1wKxwbjiBJgIam2EJnJIWyJRBFSlMKaUlNu79ylp1kLyOYPoj5ZPvdNJlLa_OcIy-E8pdrdS0ot0oIVtcwWdBdqhaHvaBcDZADoX-ldXYTFO1QUp19Fk4R1kT48oAlMyzyYbqnp-JfHdEDW89_LmMJmN2lQzvx/s320/Vector.png" 
-                             alt="Unlitify Logo" 
-                             class="h-9 w-auto object-contain transition-all duration-500"
-                             :class="{ 'brightness-0 invert': darkMode, 'brightness-[0.15]': !darkMode }">
-                    </div>
-                    <p class="text-xs md:text-sm opacity-70 max-w-sm leading-relaxed">
-                        Architecting high-performance data pipelines, technical infrastructures, and psychological frameworks that convert intent into continuous scale.
-                    </p>
-                    <!-- Social Vectors Section -->
-                    <div class="flex items-center gap-3 pt-2">
-                        <a href="https://www.instagram.com/unlitify" target="_blank" rel="noopener" aria-label="Unlitify Instagram"
-                           class="w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all duration-300 hover:scale-105"
-                           :class="{ 'border-neutral-800 bg-neutral-900/40 hover:bg-brand-accent2 hover:text-white hover:border-brand-accent2': darkMode, 'border-purple-300/40 bg-white/40 hover:bg-brand-accent2 hover:text-white hover:border-brand-accent2': !darkMode }">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/company/unlitify" target="_blank" rel="noopener" aria-label="Unlitify LinkedIn"
-                           class="w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all duration-300 hover:scale-105"
-                           :class="{ 'border-neutral-800 bg-neutral-900/40 hover:bg-brand-accent2 hover:text-white hover:border-brand-accent2': darkMode, 'border-purple-300/40 bg-white/40 hover:bg-brand-accent2 hover:text-white hover:border-brand-accent2': !darkMode }">
-                            <i class="fa-brands fa-linkedin-in"></i>
-                        </a>
-                    </div>
+            <!-- Left Grid: Brand Signature & Core Manifesto -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="flex items-center h-10">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7bMxNwa7Ncov8MjMwEm0k6aBobtyDqe1wKxwbjiBJgIam2EJnJIWyJRBFSlMKaUlNu79ylp1kLyOYPoj5ZPvdNJlLa_OcIy-E8pdrdS0ot0oIVtcwWdBdqhaHvaBcDZADoX-ldXYTFO1QUp19Fk4R1kT48oAlMyzyYbqnp-JfHdEDW89_LmMJmN2lQzvx/s320/Vector.png" 
+                         alt="Unlitify" 
+                         class="h-9 w-auto object-contain transition-all duration-500"
+                         :class="{ 'brightness-0 invert': darkMode, 'brightness-[0.10]': !darkMode }">
                 </div>
-
-                <!-- Strategic Navigation Links -->
-                <div class="lg:col-span-2 space-y-4">
-                    <h4 class="text-[10px] font-bold uppercase tracking-[0.25em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Engine</h4>
-                    <ul class="space-y-2.5 text-xs font-medium">
-                        <li><a href="services.html" class="opacity-70 hover:opacity-100 hover:text-brand-accent2 transition-colors">Growth Marketing</a></li>
-                        <li><a href="services.html#services-matrix" class="opacity-70 hover:opacity-100 hover:text-brand-accent2 transition-colors">Capabilities</a></li>
-                        <li><a href="casestudy.html" class="opacity-70 hover:opacity-100 hover:text-brand-accent2 transition-colors">Case Studies</a></li>
-                    </ul>
-                </div>
-
-                <div class="lg:col-span-2 space-y-4">
-                    <h4 class="text-[10px] font-bold uppercase tracking-[0.25em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Company</h4>
-                    <ul class="space-y-2.5 text-xs font-medium">
-                        <li><a href="about.html" class="opacity-70 hover:opacity-100 hover:text-brand-accent2 transition-colors">About Us</a></li>
-                        <li><a href="https://unlitify.blogspot.com/" class="opacity-70 hover:opacity-100 hover:text-brand-accent2 transition-colors">Blogs</a></li>
-                        <li><a href="https://unlitify.vercel.app/audit.html" class="opacity-70 hover:opacity-100 hover:text-brand-accent2 transition-colors">Request Audit</a></li>
-                    </ul>
-                </div>
-
-                <!-- Global Infrastructure Context Block -->
-                <div class="lg:col-span-3 space-y-4">
-                    <h4 class="text-[10px] font-bold uppercase tracking-[0.25em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Global Deployment</h4>
-                    <p class="text-xs opacity-70 leading-relaxed">
-                        Deploying and managing live conversion frameworks across <span class="font-semibold" :class="darkMode ? 'text-white' : 'text-brand-textCustom'">German</span>, <span class="font-semibold" :class="darkMode ? 'text-white' : 'text-brand-textCustom'">USA</span>, and <span class="font-semibold" :class="darkMode ? 'text-white' : 'text-brand-textCustom'">India</span> ecosystems.
-                    </p>
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-bold tracking-tight border transition-colors duration-500"
-                         :class="{ 'bg-neutral-900/60 border-neutral-800 text-neutral-300': darkMode, 'bg-white/60 border-purple-300/30 text-brand-neutralCustom': !darkMode }">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
-                        </span>
-                        <span>HQ: Nagpur, IN</span>
-                    </div>
+                <p class="text-sm opacity-70 max-w-sm leading-relaxed font-normal">
+                    Engineering rigorous, data-first digital infrastructure and high-intent acquisition systems. Zero corporate bloat. Pure tactical performance.
+                </p>
+                <!-- Structured Social Vector Anchors -->
+                <div class="flex items-center gap-3 pt-2">
+                    <a href="https://www.instagram.com/unlitify" target="_blank" rel="noopener" aria-label="Instagram"
+                       class="w-9 h-9 rounded-xl border flex items-center justify-center text-sm transition-all duration-300 hover:bg-brand-accent2 hover:text-white hover:-translate-y-0.5"
+                       :class="{ 'border-neutral-800 bg-neutral-900/60 text-neutral-400': darkMode, 'border-purple-300/40 bg-white/60 text-brand-neutralCustom': !darkMode }">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/company/unlitify" target="_blank" rel="noopener" aria-label="LinkedIn"
+                       class="w-9 h-9 rounded-xl border flex items-center justify-center text-sm transition-all duration-300 hover:bg-brand-accent2 hover:text-white hover:-translate-y-0.5"
+                       :class="{ 'border-neutral-800 bg-neutral-900/60 text-neutral-400': darkMode, 'border-purple-300/40 bg-white/60 text-brand-neutralCustom': !darkMode }">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
                 </div>
             </div>
 
-            <!-- Baseline Copyright Area -->
-            <div class="pt-8 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-medium opacity-50"
-                 :class="darkMode ? 'border-neutral-900' : 'border-purple-300/20'">
-                <p>&copy; 2026 Unlitify. Data-driven growth architecture.</p>
-                <div class="flex items-center gap-6">
-                    <a href="#" class="hover:underline">Privacy System</a>
-                    <a href="#" class="hover:underline">Terms of Protocol</a>
-                </div>
+            <!-- Center-Left Grid: Capabilities Array -->
+            <div class="lg:col-span-2 space-y-4 lg:pl-6">
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.3em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Systems</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="services.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Growth Marketing</a></li>
+                    <li><a href="services.html#services-matrix" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Capabilities Matrix</a></li>
+                    <li><a href="casestudy.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Case Audits</a></li>
+                </ul>
             </div>
 
+            <!-- Center-Right Grid: Operational Framework Details -->
+            <div class="lg:col-span-2 space-y-4">
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.3em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Corporate</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="about.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Our Philosophy</a></li>
+                    <li><a href="https://unlitify.blogspot.com/" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Insights Log</a></li>
+                    <li><a href="https://unlitify.vercel.app/audit.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Request Infrastructure</a></li>
+                </ul>
+            </div>
+
+            <!-- Right Grid: Global Deployment footprint coordinates -->
+            <div class="lg:col-span-4 space-y-5 lg:pl-6">
+                <h4 class="text-[11px] font-bold uppercase tracking-[0.3em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Live Deployments</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-semibold tracking-wide">
+                    <span class="px-3 py-1 rounded-lg border" :class="darkMode ? 'bg-neutral-900/40 border-neutral-800' : 'bg-white/60 border-purple-300/40'">GERMANY</span>
+                    <span class="px-3 py-1 rounded-lg border" :class="darkMode ? 'bg-neutral-900/40 border-neutral-800' : 'bg-white/60 border-purple-300/40'">USA</span>
+                    <span class="px-3 py-1 rounded-lg border" :class="darkMode ? 'bg-neutral-900/40 border-neutral-800' : 'bg-white/60 border-purple-300/40'">INDIA</span>
+                </div>
+                <div class="flex items-center gap-3 border-l-2 pl-4 transition-colors duration-500"
+                     :class="darkMode ? 'border-brand-accent3' : 'border-brand-primary'">
+                    <div class="space-y-0.5">
+                        <p class="text-[11px] font-mono uppercase tracking-wider opacity-50">Global Operations Node</p>
+                        <div class="flex items-center gap-2 text-sm font-bold">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
+                            </span>
+                            <span>HQ: Nagpur, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </footer>
 
+        <!-- Full-bleed Baseline System Strip -->
+        <div class="w-full px-4 sm:px-8 lg:px-16 py-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium"
+             :class="{ 'border-neutral-900 text-neutral-500': darkMode, 'border-purple-300/20 text-brand-neutralCustom/60': !darkMode }">
+            <div>
+                &copy; 2026 Unlitify. All rights reserved. Conversion over conversation.
+            </div>
+            <div class="flex items-center gap-6 font-mono text-[11px]">
+                <a href="#" class="hover:text-brand-accent2 transition-colors">// SYSTEM_PRIVACY</a>
+                <a href="#" class="hover:text-brand-accent2 transition-colors">// DEPLOYMENT_TERMS</a>
+            </div>
+        </div>
+
+    </footer>
             
 </body>
 
