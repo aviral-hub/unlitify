@@ -408,6 +408,122 @@
                     </p>
                 </div>
             </div>
+            <div class="unlitify-integration-wrap">
+    <div class="unlitify-carousel-container" aria-label="Trusted Platform Integrations">
+        <div class="unlitify-carousel-track">
+            <!-- Slide 1: Shopify -->
+            <div class="unlitify-slide">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Shopify_logo_2018.svg.webp" alt="Shopify Logo" loading="lazy">
+            </div>
+            <!-- Slide 2: WooCommerce -->
+            <div class="unlitify-slide">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/woocommerce-logo.webp" alt="WooCommerce Logo" loading="lazy">
+            </div>
+            <!-- Slide 3: WordPress -->
+            <div class="unlitify-slide">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/WordPress_logo.svg.webp" alt="WordPress Logo" loading="lazy">
+            </div>
+            <!-- Slide 4: Meta -->
+            <div class="unlitify-slide">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Meta_Inc._logo.webp" alt="Meta Logo" loading="lazy">
+            </div>
+            <!-- Slide 5: GoDaddy -->
+            <div class="unlitify-slide">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Godaddy.webp" alt="GoDaddy Logo" loading="lazy">
+            </div>
+            <!-- Slide 6: Wix -->
+            <div class="unlitify-slide">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Wix-Logo-scaled.webp" alt="Wix Logo" loading="lazy">
+            </div>
+
+            <!-- Duplicate Set for Seamless Infinite Loop -->
+            <div class="unlitify-slide" aria-hidden="true">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Shopify_logo_2018.svg.webp" alt="Shopify Logo">
+            </div>
+            <div class="unlitify-slide" aria-hidden="true">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/woocommerce-logo.webp" alt="WooCommerce Logo">
+            </div>
+            <div class="unlitify-slide" aria-hidden="true">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/WordPress_logo.svg.webp" alt="WordPress Logo">
+            </div>
+            <div class="unlitify-slide" aria-hidden="true">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Meta_Inc._logo.webp" alt="Meta Logo">
+            </div>
+            <div class="unlitify-slide" aria-hidden="true">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Godaddy.webp" alt="GoDaddy Logo">
+            </div>
+            <div class="unlitify-slide" aria-hidden="true">
+                <img src="https://navpatra.com/wp-content/uploads/2025/07/Wix-Logo-scaled.webp" alt="Wix Logo">
+            </div>
+        </div>
+    </div> 
+</div>
+
+<style>
+    /* Absolute Wrapper ensuring integration into your #261c0e brand background */
+    .unlitify-integration-wrap {
+        width: 100%;
+        background: #261c0e;
+        padding: 30px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+    }
+
+    /* Edge Fades: Uses CSS masks for a high-end editorial fade out at the container margins */
+    .unlitify-carousel-container {
+        overflow: hidden;
+        width: 100%;
+        display: flex;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+    }
+    
+    .unlitify-carousel-track {
+        display: flex;
+        width: calc(150px * 12 + 40px * 12); 
+        animation: unlitifyScroll 28s linear infinite; /* Slightly smoothed timeline speed */
+    }
+    
+    .unlitify-carousel-track:hover {
+        animation-play-state: paused; 
+    }
+    
+    .unlitify-slide {
+        width: 150px;
+        margin: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .unlitify-slide img {
+        width: 100%;
+        height: auto;
+        max-height: 38px; /* Slightly tighter profile for premium baseline alignment */
+        object-fit: contain;
+        /* Premium Treatment: Converts messy brand colors to white-neutral elements */
+        filter: grayscale(100%) brightness(0) invert(1);
+        opacity: 0.35;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    /* Hover Architecture: Pulls logo into crisp clarity and applies your brand gold shadow drop */
+    .unlitify-slide img:hover {
+        opacity: 0.95;
+        filter: grayscale(0%) brightness(1) invert(0); /* Drops back to clean native rendering */
+        transform: scale(1.03);
+    }
+    
+    @keyframes unlitifyScroll {
+        0% {
+            transform: translateX(0);
+        }
+        100% {
+            transform: translateX(calc(-150px * 6 - 40px * 6)); 
+        }
+    }
+</style>
 
             <!-- Matrix Grid Layer Section -->
             <section class="py-12 md:py-20 bg-transparent">
@@ -831,6 +947,8 @@
                     <i class="fa-solid fa-calendar-days text-[9px]"></i> Instantly opens live available calendar windows
                 </span>
 </div>
+
+        
             
 </body>
 
