@@ -392,51 +392,28 @@
         </div>
     </section>
 
-    <!-- What We Do Section (Maintained Adaptive Brand Background Tone) -->
-    <section id="what-we-do" class="py-32 px-6 border-t transition-colors duration-500"
-        :class="{ 'bg-brand-bgCustom text-brand-textCustom border-purple-200/40': !darkMode, 'bg-brand-dark border-neutral-900 text-white': darkMode }">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-24 pb-12 border-b"
-                :class="darkMode ? 'border-neutral-800' : 'border-purple-300/40'">
-                <div class="lg:col-span-4">
-                    <h2 class="text-xs font-bold uppercase tracking-[0.3em] text-brand-accent2">What We Do</h2>
-                </div>
-                <div class="lg:col-span-8">
-                    <p class="text-2xl sm:text-4xl font-light tracking-tight leading-tight">
-                        High-performance growth systems engineered to extract maximum market share and establish digital
-                        dominance.
-                    </p>
-                </div>
-            </div>
-            <div class="unlitify-integration-wrap">
+<div class="unlitify-integration-wrap">
     <div class="unlitify-carousel-container" aria-label="Trusted Platform Integrations">
         <div class="unlitify-carousel-track">
-            <!-- Slide 1: Shopify -->
             <div class="unlitify-slide">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/Shopify_logo_2018.svg.webp" alt="Shopify Logo" loading="lazy">
             </div>
-            <!-- Slide 2: WooCommerce -->
             <div class="unlitify-slide">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/woocommerce-logo.webp" alt="WooCommerce Logo" loading="lazy">
             </div>
-            <!-- Slide 3: WordPress -->
             <div class="unlitify-slide">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/WordPress_logo.svg.webp" alt="WordPress Logo" loading="lazy">
             </div>
-            <!-- Slide 4: Meta -->
             <div class="unlitify-slide">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/Meta_Inc._logo.webp" alt="Meta Logo" loading="lazy">
             </div>
-            <!-- Slide 5: GoDaddy -->
             <div class="unlitify-slide">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/Godaddy.webp" alt="GoDaddy Logo" loading="lazy">
             </div>
-            <!-- Slide 6: Wix -->
             <div class="unlitify-slide">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/Wix-Logo-scaled.webp" alt="Wix Logo" loading="lazy">
             </div>
 
-            <!-- Duplicate Set for Seamless Infinite Loop -->
             <div class="unlitify-slide" aria-hidden="true">
                 <img src="https://navpatra.com/wp-content/uploads/2025/07/Shopify_logo_2018.svg.webp" alt="Shopify Logo">
             </div>
@@ -460,29 +437,39 @@
 </div>
 
 <style>
-    /* Absolute Wrapper ensuring integration into your #261c0e brand background */
+    /* Scoped brand theme variables directly injected into your architecture */
     .unlitify-integration-wrap {
+        --color-primary: #f3a517;
+        --color-accent-1: #ad760b;
+        --color-accent-2: #871ef5;
+        --color-accent-3: #be84f4;
+        --color-accent-4: #d97a4c;
+        --color-background: #ead5f9;
+        --color-text: #110f13;
+        --color-neutral: #261c0e;
+
         width: 100%;
-        background: #261c0e;
-        padding: 30px 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        background: var(--color-background);
+        padding: 40px 0;
+        /* Clean framing border using your deep brand neutral */
+        border-top: 2px solid rgba(38, 28, 14, 0.1);
+        border-bottom: 2px solid rgba(38, 28, 14, 0.1);
         position: relative;
     }
 
-    /* Edge Fades: Uses CSS masks for a high-end editorial fade out at the container margins */
+    /* Edge Fades: Seamless transparent gradient blend using your clean light background */
     .unlitify-carousel-container {
         overflow: hidden;
         width: 100%;
         display: flex;
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
-        mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, var(--color-text) 15%, var(--color-text) 85%, transparent);
+        mask-image: linear-gradient(to right, transparent, var(--color-text) 15%, var(--color-text) 85%, transparent);
     }
     
     .unlitify-carousel-track {
         display: flex;
         width: calc(150px * 12 + 40px * 12); 
-        animation: unlitifyScroll 28s linear infinite; /* Slightly smoothed timeline speed */
+        animation: unlitifyScroll 26s linear infinite;
     }
     
     .unlitify-carousel-track:hover {
@@ -500,19 +487,19 @@
     .unlitify-slide img {
         width: 100%;
         height: auto;
-        max-height: 38px; /* Slightly tighter profile for premium baseline alignment */
+        max-height: 40px;
         object-fit: contain;
-        /* Premium Treatment: Converts messy brand colors to white-neutral elements */
-        filter: grayscale(100%) brightness(0) invert(1);
-        opacity: 0.35;
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        /* Converts messy colors to match your exact dark text tone (#110f13) with clean baseline opacity */
+        filter: grayscale(100%) brightness(0.1);
+        opacity: 0.45;
+        transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
     }
     
-    /* Hover Architecture: Pulls logo into crisp clarity and applies your brand gold shadow drop */
+    /* Interactive Active state: Instantly wipes the grayscale filter away to show authentic asset assets */
     .unlitify-slide img:hover {
-        opacity: 0.95;
-        filter: grayscale(0%) brightness(1) invert(0); /* Drops back to clean native rendering */
-        transform: scale(1.03);
+        opacity: 1;
+        filter: grayscale(0%) brightness(1);
+        transform: scale(1.05);
     }
     
     @keyframes unlitifyScroll {
