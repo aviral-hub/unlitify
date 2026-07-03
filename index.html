@@ -935,6 +935,248 @@
                 </span>
 </div>
 
+
+
+
+
+        <footer class="unlitify-footer">
+    <div class="unlitify-footer-container">
+        <!-- Brand Block -->
+        <div class="unlitify-footer-brand">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7bMxNwa7Ncov8MjMwEm0k6aBobtyDqe1wKxwbjiBJgIam2EJnJIWyJRBFSlMKaUlNu79ylp1kLyOYPoj5ZPvdNJlLa_OcIy-E8pdrdS0ot0oIVtcwWdBdqhaHvaBcDZADoX-ldXYTFO1QUp19Fk4R1kT48oAlMyzyYbqnp-JfHdEDW89_LmMJmN2lQzvx/s320/Vector.png" alt="Unlitify Logo" class="unlitify-footer-logo">
+            <p class="unlitify-footer-tagline">Architecting clear, psychological business scaling systems without the vanity metrics.</p>
+            <div class="unlitify-social-row">
+                <a href="https://www.instagram.com/unlitify" target="_blank" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://www.linkedin.com/company/unlitify" target="_blank" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Links Block 1 -->
+        <div class="unlitify-footer-links">
+            <h3>Engine</h3>
+            <ul>
+                <li><a href="#services">Growth Marketing</a></li>
+                <li><a href="#seo">SEO Audits</a></li>
+                <li><a href="#automation">Automations</a></li>
+            </ul>
+        </div>
+
+        <!-- Links Block 2 -->
+        <div class="unlitify-footer-links">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="#about">Our Philosophy</a></li>
+                <li><a href="#results">Case Studies</a></li>
+                <li><a href="mailto:hello@unlitify.com">Contact / Audit</a></li>
+            </ul>
+        </div>
+
+        <!-- Footprint / Address Block -->
+        <div class="unlitify-footer-geo">
+            <h3>Global Footprint</h3>
+            <p class="unlitify-geo-text">Serving digital velocity across <b>Germany</b>, <b>USA</b>, and <b>India</b>.</p>
+            <div class="unlitify-hq-badge">
+                <span class="unlitify-pulse-node"></span>
+                HQ: Nagpur, India
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Baseline -->
+    <div class="unlitify-footer-bottom">
+        <p>&copy; 2026 Unlitify. All rights reserved. Strategy before scale.</p>
+    </div>
+</footer>
+
+<style>
+    .unlitify-footer {
+        /* Injecting your exact design token array */
+        --color-primary: #f3a517;
+        --color-accent-2: #871ef5;
+        --color-background: #ead5f9;
+        --color-text: #110f13;
+        --color-neutral: #261c0e;
+
+        width: 100%;
+        background-color: var(--color-background);
+        color: var(--color-text);
+        padding: 70px 24px 30px 24px;
+        box-sizing: border-box;
+        border-top: 2px solid rgba(38, 28, 14, 0.08);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .unlitify-footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 40px;
+    }
+
+    .unlitify-footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .unlitify-footer-logo {
+        height: 28px;
+        width: auto;
+        align-self: flex-start;
+        /* Keeps logo dark to stay readable on light lavender background */
+        filter: brightness(0.1); 
+    }
+
+    .unlitify-footer-tagline {
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(17, 15, 19, 0.75);
+        max-width: 280px;
+    }
+
+    .unlitify-social-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+    }
+
+    .unlitify-social-row a {
+        color: var(--color-text);
+        background: rgba(38, 28, 14, 0.05);
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .unlitify-social-row a:hover {
+        background: var(--color-accent-2);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    .unlitify-footer-links h3,
+    .unlitify-footer-geo h3 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--color-neutral);
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .unlitify-footer-links ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .unlitify-footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .unlitify-footer-links a {
+        font-size: 14px;
+        text-decoration: none;
+        color: rgba(17, 15, 19, 0.8);
+        transition: color 0.2s ease;
+    }
+
+    .unlitify-footer-links a:hover {
+        color: var(--color-accent-2);
+        font-weight: 500;
+    }
+
+    .unlitify-footer-geo {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .unlitify-geo-text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: rgba(17, 15, 19, 0.8);
+    }
+
+    .unlitify-geo-text b {
+        color: var(--color-text);
+    }
+
+    .unlitify-hq-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(38, 28, 14, 0.06);
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-neutral);
+        align-self: flex-start;
+        margin-top: 4px;
+        border-left: 3px solid var(--color-primary);
+    }
+
+    .unlitify-pulse-node {
+        width: 6px;
+        height: 6px;
+        background-color: var(--color-primary);
+        border-radius: 50%;
+        display: inline-block;
+        position: relative;
+    }
+
+    /* Subtle pulse tracking animation to echo metric velocity */
+    .unlitify-pulse-node::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background: var(--color-primary);
+        border-radius: 50%;
+        animation: hqPulse 2s infinite ease-in-out;
+    }
+
+    .unlitify-footer-bottom {
+        max-width: 1200px;
+        margin: 50px auto 0 auto;
+        padding-top: 20px;
+        border-top: 1px solid rgba(38, 28, 14, 0.06);
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: rgba(17, 15, 19, 0.6);
+    }
+
+    @keyframes hqPulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(3); opacity: 0; }
+    }
+
+    /* Responsive Breaks */
+    @media (max-width: 768px) {
+        .unlitify-footer-container {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        .unlitify-footer-bottom {
+            margin-top: 35px;
+            flex-direction: column;
+            gap: 10px;
+        }
+    }
+</style>
         
             
 </body>
