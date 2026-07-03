@@ -936,96 +936,441 @@
 </div>
 
 
-<!-- FULL-WIDTH APPLICATION FOOTER -->
-    <footer class="w-full border-t transition-colors duration-500 font-sans"
-        :class="{ 'bg-brand-dark border-neutral-900 text-white': darkMode, 'bg-brand-bgCustom text-brand-textCustom border-purple-300/30': !darkMode }">
-        
-        <!-- Main Footer Links Grid Layer -->
-        <div class="w-full px-4 sm:px-8 lg:px-16 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-            
-            <!-- Left Grid: Brand Signature & Core Manifesto -->
-            <div class="lg:col-span-4 space-y-6">
-                <div class="flex items-center h-10">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7bMxNwa7Ncov8MjMwEm0k6aBobtyDqe1wKxwbjiBJgIam2EJnJIWyJRBFSlMKaUlNu79ylp1kLyOYPoj5ZPvdNJlLa_OcIy-E8pdrdS0ot0oIVtcwWdBdqhaHvaBcDZADoX-ldXYTFO1QUp19Fk4R1kT48oAlMyzyYbqnp-JfHdEDW89_LmMJmN2lQzvx/s320/Vector.png" 
-                         alt="Unlitify" 
-                         class="h-9 w-auto object-contain transition-all duration-500"
-                         :class="{ 'brightness-0 invert': darkMode, 'brightness-[0.10]': !darkMode }">
+<!-- FULL WIDTH COMPONENT INSPIRED BY SCREENSHOT 2026-07-03 171133.PNG -->
+<footer class="unlitify-split-system-footer">
+    <div class="unlitify-footer-container">
+
+        <!-- TOP TIER: IDENTITY FRAME & SUBSCRIPTION CAPSULE -->
+        <div class="unlitify-top-tier">
+
+            <!-- Left Brand Segment -->
+            <div class="unlitify-brand-segment">
+                <div class="unlitify-logo-box">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh7bMxNwa7Ncov8MjMwEm0k6aBobtyDqe1wKxwbjiBJgIam2EJnJIWyJRBFSlMKaUlNu79ylp1kLyOYPoj5ZPvdNJlLa_OcIy-E8pdrdS0ot0oIVtcwWdBdqhaHvaBcDZADoX-ldXYTFO1QUp19Fk4R1kT48oAlMyzyYbqnp-JfHdEDW89_LmMJmN2lQzvx/s320/Vector.png"
+                         alt="Unlitify Core Logo"
+                         class="unlitify-brand-logo-asset">
                 </div>
-                <p class="text-sm opacity-70 max-w-sm leading-relaxed font-normal">
-                    Engineering rigorous, data-first digital infrastructure and high-intent acquisition systems. Zero corporate bloat. Pure tactical performance.
+                <p class="unlitify-brand-subtext">
+                    Helping you manage and grow your digital business with high-intent acquisition infrastructure.
                 </p>
-                <!-- Structured Social Vector Anchors -->
-                <div class="flex items-center gap-3 pt-2">
-                    <a href="https://www.instagram.com/unlitify" target="_blank" rel="noopener" aria-label="Instagram"
-                       class="w-9 h-9 rounded-xl border flex items-center justify-center text-sm transition-all duration-300 hover:bg-brand-accent2 hover:text-white hover:-translate-y-0.5"
-                       :class="{ 'border-neutral-800 bg-neutral-900/60 text-neutral-400': darkMode, 'border-purple-300/40 bg-white/60 text-brand-neutralCustom': !darkMode }">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/company/unlitify" target="_blank" rel="noopener" aria-label="LinkedIn"
-                       class="w-9 h-9 rounded-xl border flex items-center justify-center text-sm transition-all duration-300 hover:bg-brand-accent2 hover:text-white hover:-translate-y-0.5"
-                       :class="{ 'border-neutral-800 bg-neutral-900/60 text-neutral-400': darkMode, 'border-purple-300/40 bg-white/60 text-brand-neutralCustom': !darkMode }">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
+            </div>
+
+            <!-- Right Detached Form Capsule Segment -->
+            <form action="https://unlitify.vercel.app/audit.html" method="GET" class="unlitify-subscription-segment">
+                <div class="unlitify-input-wrapper">
+                    <input type="email" placeholder="Enter your email" required aria-label="System Subscription Email" class="unlitify-native-input">
                 </div>
+                <button type="submit" class="unlitify-native-submit">Subscribe</button>
+            </form>
+
+        </div>
+
+        <!-- HORIZONTAL STRIP DIVIDER -->
+        <hr class="unlitify-tier-divider">
+
+        <!-- BOTTOM TIER: 5-COLUMN DATA LAYOUT DIRECTORY -->
+        <div class="unlitify-bottom-tier">
+
+            <!-- COLUMN 01 -->
+            <div class="unlitify-directory-column">
+                <h4 class="unlitify-column-title">About us</h4>
+                <nav class="unlitify-column-links">
+                    <a href="about.html">Our story</a>
+                    <a href="about.html">The Philosophy</a>
+                </nav>
             </div>
 
-            <!-- Center-Left Grid: Capabilities Array -->
-            <div class="lg:col-span-2 space-y-4 lg:pl-6">
-                <h4 class="text-[11px] font-bold uppercase tracking-[0.3em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Systems</h4>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="services.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Growth Marketing</a></li>
-                    <li><a href="services.html#services-matrix" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Capabilities Matrix</a></li>
-                    <li><a href="casestudy.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Case Audits</a></li>
-                </ul>
+            <!-- COLUMN 02 -->
+            <div class="unlitify-directory-column">
+                <h4 class="unlitify-column-title">Company</h4>
+                <nav class="unlitify-column-links">
+                    <a href="https://unlitify.blogspot.com/">Blog</a>
+                    <a href="about.html">Careers</a>
+                </nav>
             </div>
 
-            <!-- Center-Right Grid: Operational Framework Details -->
-            <div class="lg:col-span-2 space-y-4">
-                <h4 class="text-[11px] font-bold uppercase tracking-[0.3em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Corporate</h4>
-                <ul class="space-y-3 text-sm">
-                    <li><a href="about.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Our Philosophy</a></li>
-                    <li><a href="https://unlitify.blogspot.com/" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Insights Log</a></li>
-                    <li><a href="https://unlitify.vercel.app/audit.html" class="opacity-60 hover:opacity-100 hover:text-brand-accent2 transition-all block">Request Infrastructure</a></li>
-                </ul>
+            <!-- COLUMN 03 -->
+            <div class="unlitify-directory-column">
+                <h4 class="unlitify-column-title">Resources</h4>
+                <nav class="unlitify-column-links">
+                    <a href="casestudy.html">Case Audits</a>
+                    <a href="services.html#services-matrix">Capabilities</a>
+                </nav>
             </div>
 
-            <!-- Right Grid: Global Deployment footprint coordinates -->
-            <div class="lg:col-span-4 space-y-5 lg:pl-6">
-                <h4 class="text-[11px] font-bold uppercase tracking-[0.3em]" :class="darkMode ? 'text-brand-accent3' : 'text-brand-accent1'">Live Deployments</h4>
-                <div class="flex flex-wrap gap-2 text-xs font-semibold tracking-wide">
-                    <span class="px-3 py-1 rounded-lg border" :class="darkMode ? 'bg-neutral-900/40 border-neutral-800' : 'bg-white/60 border-purple-300/40'">GERMANY</span>
-                    <span class="px-3 py-1 rounded-lg border" :class="darkMode ? 'bg-neutral-900/40 border-neutral-800' : 'bg-white/60 border-purple-300/40'">USA</span>
-                    <span class="px-3 py-1 rounded-lg border" :class="darkMode ? 'bg-neutral-900/40 border-neutral-800' : 'bg-white/60 border-purple-300/40'">INDIA</span>
-                </div>
-                <div class="flex items-center gap-3 border-l-2 pl-4 transition-colors duration-500"
-                     :class="darkMode ? 'border-brand-accent3' : 'border-brand-primary'">
-                    <div class="space-y-0.5">
-                        <p class="text-[11px] font-mono uppercase tracking-wider opacity-50">Global Operations Node</p>
-                        <div class="flex items-center gap-2 text-sm font-bold">
-                            <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-primary opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-primary"></span>
-                            </span>
-                            <span>HQ: Nagpur, India</span>
-                        </div>
+            <!-- COLUMN 04 -->
+            <div class="unlitify-directory-column">
+                <h4 class="unlitify-column-title">Services</h4>
+                <nav class="unlitify-column-links">
+                    <a href="services.html">Growth Marketing</a>
+                    <a href="services.html">Infrastructure</a>
+                </nav>
+            </div>
+
+            <!-- COLUMN 05: OUTREACH & SOCIAL CONNECTIONS -->
+            <div class="unlitify-directory-column unlitify-outreach-column">
+                <h4 class="unlitify-column-title">Contact us</h4>
+                <div class="unlitify-outreach-content">
+                    <a href="mailto:growth@unlitify.com" class="unlitify-mail-link">growth@unlitify.com</a>
+
+                    <div class="unlitify-vector-row">
+                        <!-- LinkedIn Anchor -->
+                        <a href="https://www.linkedin.com/company/unlitify" target="_blank" rel="noopener"
+                            aria-label="LinkedIn Network Node" class="unlitify-vector-box">
+                            <svg class="unlitify-svg-asset" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                            </svg>
+                        </a>
+                        <!-- Instagram Anchor -->
+                        <a href="https://www.instagram.com/unlitify" target="_blank" rel="noopener"
+                            aria-label="Instagram Network Node" class="unlitify-vector-box">
+                            <svg class="unlitify-svg-asset" viewBox="0 0 24 24">
+                                <path
+                                    d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+                            </svg>
+                        </a>
                     </div>
                 </div>
             </div>
+
         </div>
 
-        <!-- Full-bleed Baseline System Strip -->
-        <div class="w-full px-4 sm:px-8 lg:px-16 py-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium"
-             :class="{ 'border-neutral-900 text-neutral-500': darkMode, 'border-purple-300/20 text-brand-neutralCustom/60': !darkMode }">
-            <div>
-                &copy; 2026 Unlitify. All rights reserved. Conversion over conversation.
-            </div>
-            <div class="flex items-center gap-6 font-mono text-[11px]">
-                <a href="#" class="hover:text-brand-accent2 transition-colors">// SYSTEM_PRIVACY</a>
-                <a href="#" class="hover:text-brand-accent2 transition-colors">// DEPLOYMENT_TERMS</a>
-            </div>
-        </div>
+    </div>
+</footer>
 
-    </footer>
+<style>
+    /* LOCAL ARTIFACT VARIABLE LAYERS */
+    .unlitify-split-system-footer {
+        --unlitify-primary: #f3a517;
+        --unlitify-accent: #871ef5;
+        --unlitify-light-bg: #ead5f9;
+        --unlitify-light-txt: #110f13;
+        --unlitify-dark-bg: #0A0A0A;
+        --unlitify-dark-txt: #FAF8F5;
+
+        width: 100% !important;
+        box-sizing: border-box;
+        background-color: var(--unlitify-light-bg);
+        color: var(--unlitify-light-txt);
+        font-family: 'Inter', -apple-system, sans-serif;
+        padding: 4rem 0;
+        margin: 0;
+        border-top: 1px solid rgba(135, 30, 245, 0.15);
+        transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* System Light/Dark Theme Interceptor */
+    .dark .unlitify-split-system-footer {
+        background-color: var(--unlitify-dark-bg) !important;
+        color: var(--unlitify-dark-txt) !important;
+        border-top-color: #1A1A1A;
+    }
+
+    .unlitify-footer-container {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 0 4rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+
+    /* TOP TIER SPLIT MECHANICS */
+    .unlitify-top-tier {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .unlitify-brand-segment {
+        max-width: 24rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .unlitify-logo-box {
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .unlitify-brand-logo-asset {
+        height: 1.75rem;
+        width: auto;
+        object-fit: contain;
+        filter: brightness(0.12);
+        transition: filter 0.4s ease;
+    }
+
+    .dark .unlitify-brand-logo-asset {
+        filter: brightness(0) invert(1);
+    }
+
+    .unlitify-brand-subtext {
+        font-family: monospace;
+        font-size: 0.75rem;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        opacity: 0.6;
+        margin: 0;
+    }
+
+    /* FORM ARCHITECTURE */
+    .unlitify-subscription-segment {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .unlitify-input-wrapper {
+        width: 20rem;
+        height: 3rem;
+        border-radius: 0.75rem;
+        box-sizing: border-box;
+        border: 1px solid rgba(135, 30, 245, 0.25);
+        background-color: rgba(255, 255, 255, 0.7);
+        padding: 0 1rem;
+        display: flex;
+        align-items: center;
+        transition: border-color 0.25s ease;
+    }
+
+    .unlitify-input-wrapper:focus-within {
+        border-color: var(--unlitify-accent);
+    }
+
+    .dark .unlitify-input-wrapper {
+        background-color: #121212;
+        border-color: #242424;
+    }
+
+    .dark .unlitify-input-wrapper:focus-within {
+        border-color: #444;
+    }
+
+    .unlitify-native-input {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: transparent;
+        outline: none;
+        font-size: 0.85rem;
+        color: inherit;
+    }
+
+    .unlitify-native-input::placeholder {
+        opacity: 0.4;
+        color: inherit;
+    }
+
+    .unlitify-native-submit {
+        height: 3rem;
+        padding: 0 2rem;
+        border-radius: 0.75rem;
+        border: none;
+        background-color: var(--unlitify-primary);
+        color: #110f13;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .unlitify-native-submit:hover {
+        background-color: var(--unlitify-accent);
+        color: #ffffff;
+        transform: scale(1.02);
+    }
+
+    /* SEPARATOR STYLES */
+    .unlitify-tier-divider {
+        width: 100%;
+        border: none;
+        border-top: 1px solid rgba(38, 28, 14, 0.1);
+        margin: 0;
+    }
+
+    .dark .unlitify-tier-divider {
+        border-top-color: #1C1C1C;
+    }
+
+    /* 5-COLUMN MATRIX */
+    .unlitify-bottom-tier {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2rem;
+        text-align: left;
+    }
+
+    .unlitify-directory-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .unlitify-column-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0;
+    }
+
+    .unlitify-column-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .unlitify-column-links a {
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: inherit;
+        opacity: 0.6;
+        transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .unlitify-column-links a:hover {
+        opacity: 1;
+        color: var(--unlitify-accent);
+    }
+
+    /* CONTACT / VECTOR ALIGNMENT */
+    .unlitify-outreach-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .unlitify-mail-link {
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: inherit;
+        opacity: 0.6;
+        word-break: break-all;
+        transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .unlitify-mail-link:hover {
+        opacity: 1;
+        color: var(--unlitify-accent);
+    }
+
+    .unlitify-vector-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .unlitify-vector-box {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(135, 30, 245, 0.2);
+        background-color: rgba(255, 255, 255, 0.4);
+        color: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+    }
+
+    .unlitify-svg-asset {
+        width: 1rem;
+        height: 1rem;
+        fill: currentColor;
+        opacity: 0.6;
+        transition: opacity 0.25s ease;
+    }
+
+    .dark .unlitify-vector-box {
+        border-color: #242424;
+        background-color: rgba(18, 18, 18, 0.4);
+    }
+
+    .unlitify-vector-box:hover {
+        background-color: var(--unlitify-accent) !important;
+        border-color: var(--unlitify-accent) !important;
+        color: #ffffff !important;
+    }
+
+    .unlitify-vector-box:hover .unlitify-svg-asset {
+        opacity: 1;
+    }
+
+    /* RESPONSIVE LAYOUT MATRIX CONSTRAINTS */
+    @media (max-width: 1024px) {
+        .unlitify-top-tier {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        .unlitify-subscription-segment {
+            width: 100%;
+        }
+
+        .unlitify-input-wrapper {
+            width: 100%;
+            max-width: 20rem;
+        }
+
+        .unlitify-bottom-tier {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem 2rem;
+        }
+
+        .unlitify-outreach-column {
+            grid-column: span 2;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .unlitify-footer-container {
+            padding: 0 2rem;
+        }
+
+        .unlitify-split-system-footer {
+            padding: 3rem 0;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .unlitify-footer-container {
+            padding: 0 1.25rem;
+        }
+
+        .unlitify-subscription-segment {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .unlitify-input-wrapper {
+            max-width: 100%;
+        }
+
+        .unlitify-native-submit {
+            width: 100%;
+        }
+
+        .unlitify-bottom-tier {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .unlitify-outreach-column {
+            grid-column: span 2;
+        }
+    }
+</style>
+
             
 </body>
 
