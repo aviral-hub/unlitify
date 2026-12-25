@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviral Pathak — Why You Can't Pay Attention (105 Quote Reels Studio)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            pitch: '#05070c',
+            limeaccent: '#C5FF00',
+            cyanaccent: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .reel-frame {
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.12);
+    }
+    .fade-reel {
+      animation: reelFade 10s ease-in-out forwards;
+    }
+    @keyframes reelFade {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-limeaccent selection:text-black">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <img src="https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp"
+             alt="Why You Can't Pay Attention"
+             class="h-10 w-7 rounded object-cover ring-1 ring-white/20" />
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-white sm:text-base">
+            Why You Can't Pay Attention — 105 Quote Reels Studio
+          </h1>
+          <p class="text-[11px] text-slate-400">
+            @aviral_pathak_ · Dated from today (Dec 25, 2026) · MP4/WebM Export + Copy Caption + Drive Sync
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://notionpress.com/in/read/why-you-can-t-pay-attention" target="_blank" rel="noopener"
+           class="rounded-lg border border-cyanaccent/40 bg-cyanaccent/10 px-3 py-1.5 text-xs font-semibold text-cyanaccent hover:bg-cyanaccent/20 transition">
+          Book Page (Notion Press) ↗
+        </a>
+        <button onclick="downloadQuotesJson()"
+                class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:border-slate-500 transition">
+          Export quotes.json
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+
+    <!-- Left: Live 9:16 Preview -->
+    <section class="flex flex-col items-center lg:col-span-5">
+      <div class="w-full max-w-[340px]">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Preview (#<span id="activeNum">1</span> / 105)
+          </span>
+          <span id="activeDateBadge" class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-limeaccent">
+            2026-12-25
+          </span>
+        </div>
+
+        <div class="reel-frame relative flex w-full flex-col justify-between overflow-hidden rounded-2xl px-6 py-8">
+          <div></div>
+          <div id="reelCardContent" class="transition-opacity duration-300">
+            <div class="mb-5 flex items-center gap-3">
+              <img id="previewAvatar" src="Avatar.jpg"
+                   onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+                   class="h-11 w-11 rounded-full object-cover ring-1 ring-white/15" />
+              <div id="avatarFallback" class="hidden h-11 w-11 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-limeaccent ring-1 ring-white/15">
+                AP
+              </div>
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[14px] font-bold text-white">Aviral Pathak</span>
+                  <svg class="h-3.5 w-3.5 text-[#1d9bf0]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+                  </svg>
+                </div>
+                <p class="text-[12px] text-neutral-400">@aviral_pathak_</p>
+              </div>
+            </div>
+            <p id="previewText" class="whitespace-pre-line text-[17px] leading-[1.45] text-neutral-100"></p>
+          </div>
+
+          <!-- Small Book Cover + Buy CTA -->
+          <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
+            <img id="bookCoverImg" crossorigin="anonymous"
+                 src="https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp"
+                 class="h-12 w-8 shrink-0 rounded object-cover ring-1 ring-white/20" />
+            <div class="min-w-0">
+              <p class="truncate text-[11px] font-bold text-white">Why You Can't Pay Attention</p>
+              <p class="text-[10px] font-semibold text-limeaccent">Read the book → link in bio</p>
+            </div>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
+            <div id="previewProgress" class="h-full w-0 bg-limeaccent transition-all duration-100"></div>
+          </div>
+        </div>
+
+        <audio id="bgAudio" src="music.mp3" preload="auto"></audio>
+
+        <!-- Action Buttons -->
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <button onclick="previewWithAudio()"
+                  class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold text-cyanaccent hover:border-cyanaccent">
+            ▶ Preview 10s + Audio
+          </button>
+          <button onclick="copyActiveCaption()"
+                  class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold text-white hover:border-limeaccent hover:text-limeaccent">
+            Copy Caption + CTA
+          </button>
+          <button onclick="exportSingleVideo('auto')" id="singleBtn"
+                  class="col-span-2 rounded-lg bg-limeaccent px-3 py-2.5 text-xs font-bold text-black hover:brightness-110 transition">
+            Export This Reel (MP4 if supported / WebM) + Copy Caption
+          </button>
+        </div>
+
+        <div class="mt-2.5 grid grid-cols-2 gap-2">
+          <label class="cursor-pointer rounded-lg border border-dashed border-slate-700 bg-slate-900/60 p-2 text-center text-[10px] text-slate-300 hover:border-cyanaccent">
+            <span class="font-semibold text-white">Custom Avatar</span>
+            <input type="file" accept="image/*" class="hidden" onchange="loadAvatar(event)" />
+          </label>
+          <label class="cursor-pointer rounded-lg border border-dashed border-slate-700 bg-slate-900/60 p-2 text-center text-[10px] text-slate-300 hover:border-limeaccent">
+            <span class="font-semibold text-white">Custom Music</span>
+            <input type="file" accept="audio/*" class="hidden" onchange="loadAudio(event)" />
+          </label>
+        </div>
+
+        <p id="formatBadge" class="mt-2 text-center text-[10px] text-slate-500"></p>
+      </div>
+    </section>
+
+    <!-- Right: Export Controls + Caption Box + 105 Quotes -->
+    <section class="flex flex-col gap-5 lg:col-span-7">
+
+      <!-- Export & Schedule Settings -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white">Export & Schedule Settings</h2>
+          <span class="text-[11px] text-emerald-400">Starts today: 2026-12-25</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Start Publish Date (1 quote/day)</label>
+            <input id="startDate" type="date" onchange="renderList(); selectQuote(activeIndex);"
+                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white focus:border-cyanaccent focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Batch Range (From # – To #)</label>
+            <div class="flex gap-2">
+              <input id="batchFrom" type="number" min="1" max="105" value="1" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
+              <input id="batchTo" type="number" min="1" max="105" value="5" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs text-slate-400">Book Buy Link (CTA in every caption)</label>
+            <input id="bookUrl" type="url" oninput="updateCaptionBox()"
+                   value="https://notionpress.com/in/read/why-you-can-t-pay-attention"
+                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white focus:border-limeaccent focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs text-slate-400">Optional Google Apps Script URL (for Drive Backup)</label>
+            <input id="gasUrl" type="url"
+                   value="https://script.google.com/macros/s/AKfycbxemxJdQlzYVhjKOVLAjRUtI1FsvYNUZb_D-oiybsZPU9-Le0xCzf7eOqV50ZRbGVDkzg/exec"
+                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white focus:border-cyanaccent focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button onclick="runBatchExport()" id="batchBtn"
+                  class="rounded-xl bg-cyanaccent px-4 py-2 text-xs font-bold text-black hover:brightness-110 transition">
+            Batch Export to Laptop (+ Drive if set)
+          </button>
+          <span id="statusMsg" class="text-xs text-slate-300">Ready.</span>
+        </div>
+        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="batchProgress" class="h-full w-0 bg-limeaccent transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Ready-to-Copy Caption Box -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-2 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Instagram Caption (Ready to Paste)</h2>
+          <button onclick="copyActiveCaption()" class="rounded-md border border-limeaccent/40 bg-limeaccent/10 px-2.5 py-1 text-[11px] font-semibold text-limeaccent hover:bg-limeaccent/20">
+            Copy Caption
+          </button>
+        </div>
+        <textarea id="captionPreview" rows="4" readonly
+                  class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs leading-relaxed text-slate-200 focus:outline-none"></textarea>
+      </div>
+
+      <!-- Searchable List of 105 Quotes -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white">All Quotes (105)</h2>
+          <input id="searchBox" type="text" oninput="renderList()" placeholder="Search quotes or pillar..."
+                 class="w-full sm:w-56 rounded-lg border border-slate-700 bg-pitch px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyanaccent focus:outline-none" />
+        </div>
+        <div id="quotesList" class="max-h-[420px] space-y-2 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="exportCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    const QUOTES = [
+      { id: 1, tag: "Core", text: "You don't have a time problem. You have an attention problem." },
+      { id: 2, tag: "Core", text: "Your phone isn't stealing your focus—you're handing it over every time boredom feels uncomfortable." },
+      { id: 3, tag: "Core", text: "Attention is the currency you spend to build every skill, habit, and result in your life." },
+      { id: 4, tag: "Core", text: "If everything gets a piece of your attention, nothing gets your best work." },
+      { id: 5, tag: "Core", text: "Focus is a superpower precisely because almost nobody protects it anymore." },
+      { id: 6, tag: "Core", text: "What you repeatedly give your attention to quietly becomes your identity." },
+      { id: 7, tag: "Core", text: "You can't build a deep life on a distracted mind." },
+      { id: 8, tag: "Core", text: "The cost of one quick notification isn't 5 seconds—it's the 20 minutes it takes to get back in flow." },
+      { id: 9, tag: "Core", text: "Modern apps aren't designed to save your time; they are designed to capture your attention." },
+      { id: 10, tag: "Core", text: "Being busy is easy. Being deeply focused is rare." },
+      { id: 11, tag: "Core", text: "A wandering mind burns energy without producing momentum." },
+      { id: 12, tag: "Core", text: "You don't need more motivation to study—you need fewer tabs open." },
+      { id: 13, tag: "Core", text: "Control your environment or your environment will control your attention." },
+      { id: 14, tag: "Core", text: "Every time you switch tasks, you pay an invisible focus tax." },
+      { id: 15, tag: "Core", text: "Clarity disappears the moment you let noise set your agenda." },
+      { id: 16, tag: "Dopamine", text: "Cheap dopamine kills your appetite for real progress." },
+      { id: 17, tag: "Dopamine", text: "Endless scrolling feels like rest, yet leaves your brain more exhausted than before." },
+      { id: 18, tag: "Dopamine", text: "When entertainment is effortless, deep work feels unfairly hard." },
+      { id: 19, tag: "Dopamine", text: "Your brain craves novelty because novelty is easier than effort." },
+      { id: 20, tag: "Dopamine", text: "Checking your phone first thing in the morning trains your mind to be reactive all day." },
+      { id: 21, tag: "Dopamine", text: "Boredom isn't the enemy—it's the doorway to original thinking." },
+      { id: 22, tag: "Dopamine", text: "Short-form loops shrink your patience for long-term rewards." },
+      { id: 23, tag: "Dopamine", text: "If your brain expects a hit every 15 seconds, a 2-hour goal will feel impossible." },
+      { id: 24, tag: "Dopamine", text: "Real confidence comes from earned dopamine, not scrolled dopamine." },
+      { id: 25, tag: "Dopamine", text: "Starve your distractions long enough and your focus will come back hungry." },
+      { id: 26, tag: "Dopamine", text: "The first 10 minutes of deep work always feel boring—stay past minute 10." },
+      { id: 27, tag: "Dopamine", text: "Stop rewarding yourself with a scroll break every time a task gets slightly difficult." },
+      { id: 28, tag: "Dopamine", text: "Silence feels awkward only because you've forgotten how to sit with your own thoughts." },
+      { id: 29, tag: "Dopamine", text: "A 10-minute walk without headphones resets your brain better than 30 minutes of reels." },
+      { id: 30, tag: "Dopamine", text: "Discipline is choosing what matters later over what flashes right now." },
+      { id: 31, tag: "Multitasking", text: "Multitasking isn't a badge of honor—it's a polite word for doing two things badly." },
+      { id: 32, tag: "Multitasking", text: "Your brain doesn't multitask; it rapidly switches and drops quality at every turn." },
+      { id: 33, tag: "Multitasking", text: "One hour of single-tasking beats four hours of half-focused effort." },
+      { id: 34, tag: "Multitasking", text: "Half your stress comes from trying to finish today's work while mentally rehearsing tomorrow's." },
+      { id: 35, tag: "Multitasking", text: "Finish one small thing completely before starting three more." },
+      { id: 36, tag: "Multitasking", text: "A cluttered desk creates a cluttered mind; a cluttered screen creates scattered action." },
+      { id: 37, tag: "Multitasking", text: "Close the 18 tabs you aren't using—your attention is leaking through every one of them." },
+      { id: 38, tag: "Multitasking", text: "Listening to a podcast while trying to read a textbook is just feeding your ego, not your memory." },
+      { id: 39, tag: "Multitasking", text: "Do less at once so you can actually finish more in total." },
+      { id: 40, tag: "Multitasking", text: "When you say yes to constant interruptions, you say no to your own potential." },
+      { id: 41, tag: "Multitasking", text: "Leave your phone in another room and watch your IQ feel like it jumped 20 points." },
+      { id: 42, tag: "Multitasking", text: "Depth takes momentum. Interruptions reset the clock to zero." },
+      { id: 43, tag: "Multitasking", text: "Don't confuse motion with progress—movement without focus is just running in circles." },
+      { id: 44, tag: "Multitasking", text: "Slow down enough to aim before you start sprinting." },
+      { id: 45, tag: "Multitasking", text: "Protect your mornings like a fortress; afternoon distractions can have the leftovers." },
+      { id: 46, tag: "Habits", text: "Make the distraction hard to reach and the focus habit impossible to miss." },
+      { id: 47, tag: "Habits", text: "Willpower is unreliable by 6 PM—build systems that work when you're tired." },
+      { id: 48, tag: "Habits", text: "Start with 25 unbroken minutes. Confidence grows from finishing small sprints." },
+      { id: 49, tag: "Habits", text: "Write down tomorrow's top one task before you close your laptop tonight." },
+      { id: 50, tag: "Habits", text: "Turn off non-human notifications—only real emergencies deserve instant access to you." },
+      { id: 51, tag: "Habits", text: "Put your phone on grayscale for a week and notice how quickly it loses its grip." },
+      { id: 52, tag: "Habits", text: "Schedule your scroll time on purpose so it stops hijacking your study time by accident." },
+      { id: 53, tag: "Habits", text: "A clean workspace is a quiet signal to your brain that it's time to execute." },
+      { id: 54, tag: "Habits", text: "Never start a work block without deciding what 'done' looks like." },
+      { id: 55, tag: "Habits", text: "Use a timer not to rush yourself, but to keep yourself from drifting." },
+      { id: 56, tag: "Habits", text: "Log out of distracting apps after every session—friction is your best friend." },
+      { id: 57, tag: "Habits", text: "Track your focused hours, not just the hours you spent sitting at your desk." },
+      { id: 58, tag: "Habits", text: "Consistency beats intensity: 90 focused minutes daily outperforms a 10-hour panic cram." },
+      { id: 59, tag: "Habits", text: "Take real breaks—stretch, hydrate, look outside—not fake breaks on a second screen." },
+      { id: 60, tag: "Habits", text: "Your evening routine decides tomorrow's attention span." },
+      { id: 61, tag: "Students", text: "Reading the same page four times isn't studying—it's proof your mind left the room." },
+      { id: 62, tag: "Students", text: "You don't remember what you passively read; you remember what you actively wrestle with." },
+      { id: 63, tag: "Students", text: "Close the book and explain the concept out loud in 60 seconds—that's real focus." },
+      { id: 64, tag: "Students", text: "Highlighting an entire chapter in yellow doesn't count as paying attention." },
+      { id: 65, tag: "Students", text: "Exam stress drops dramatically when you stop procrastinating until the final 48 hours." },
+      { id: 66, tag: "Students", text: "A student who can focus for 2 straight hours is nearly unstoppable." },
+      { id: 67, tag: "Students", text: "Stop waiting for the 'perfect mood' to study—action usually creates the mood." },
+      { id: 68, tag: "Students", text: "Treat your college desk like a workshop, not a lounge." },
+      { id: 69, tag: "Students", text: "The gap between average and top performers is rarely talent—it's unbroken attention." },
+      { id: 70, tag: "Students", text: "Learn to take notes in your own words so your brain stays awake during lectures." },
+      { id: 71, tag: "Students", text: "Put your phone face-down in your bag during class—out of sight is out of mind." },
+      { id: 72, tag: "Students", text: "One distraction-free hour before breakfast can save your entire day." },
+      { id: 73, tag: "Students", text: "Don't compare your chapter 1 focus to someone else's highlight reel." },
+      { id: 74, tag: "Students", text: "Sleep isn't a waste of study time; a tired brain can't hold attention anyway." },
+      { id: 75, tag: "Students", text: "Ask one sharp question in every class—active curiosity forces instant focus." },
+      { id: 76, tag: "Mindset", text: "Paying attention is a form of self-respect." },
+      { id: 77, tag: "Mindset", text: "Where your attention goes, your energy flows—and your future follows." },
+      { id: 78, tag: "Mindset", text: "You can't control every thought that pops up, but you choose which ones you feed." },
+      { id: 79, tag: "Mindset", text: "Overthinking is just attention trapped in a loop without an action step." },
+      { id: 80, tag: "Mindset", text: "Whenever you feel overwhelmed, shrink the task until your brain stops resisting." },
+      { id: 81, tag: "Mindset", text: "Focus isn't about being rigid; it's about being fully present where you chose to be." },
+      { id: 82, tag: "Mindset", text: "The person you are talking to can always tell when half your brain is still on your screen." },
+      { id: 83, tag: "Mindset", text: "Being truly present in conversations is becoming a rare competitive advantage." },
+      { id: 84, tag: "Mindset", text: "You don't need to quit the internet—you just need to stop letting it drive." },
+      { id: 85, tag: "Mindset", text: "Small daily wins rebuild your trust in your own focus." },
+      { id: 86, tag: "Mindset", text: "Forgive a distracted afternoon, reset the timer, and win the next 20 minutes." },
+      { id: 87, tag: "Mindset", text: "Patience is just attention that refuses to panic." },
+      { id: 88, tag: "Mindset", text: "Protect your peace by muting what drains you." },
+      { id: 89, tag: "Mindset", text: "The noise outside is loud, so your discipline inside has to be louder." },
+      { id: 90, tag: "Mindset", text: "Your mind is a garden—stop watering distractions and wondering why goals don't grow." },
+      { id: 91, tag: "Execution", text: "Ideas are cheap; unbroken execution is expensive." },
+      { id: 92, tag: "Execution", text: "Stop collecting productivity apps and start completing one ugly draft." },
+      { id: 93, tag: "Execution", text: "Every great project is just hundreds of ordinary focused hours stacked together." },
+      { id: 94, tag: "Execution", text: "If it won't matter in six months, don't let it steal your six best hours today." },
+      { id: 95, tag: "Execution", text: "Saying 'later' is how goals quietly die in slow motion." },
+      { id: 96, tag: "Execution", text: "Focus on the next brick, not the entire wall." },
+      { id: 97, tag: "Execution", text: "Deep focus turns hard skills into unfair advantages." },
+      { id: 98, tag: "Execution", text: "Your calendar reveals your true priorities—not your wish list." },
+      { id: 99, tag: "Execution", text: "Guard your two peak energy hours like a CEO guards revenue." },
+      { id: 100, tag: "Execution", text: "Finish the hard task before noon and the rest of the day plays on easy mode." },
+      { id: 101, tag: "Execution", text: "Clarity + Focus + Consistency beats raw talent nine times out of ten." },
+      { id: 102, tag: "Execution", text: "Turn off the noise, sit down, and prove to yourself you still own your mind." },
+      { id: 103, tag: "Execution", text: "Attention is the quiet skill behind every skill you admire." },
+      { id: 104, tag: "Execution", text: "Don't let algorithms write your schedule—reclaim your attention one block at a time." },
+      { id: 105, tag: "Execution", text: "Your future self is begging you to put the phone down and focus for the next 30 minutes." }
+    ];
+
+    let activeIndex = 0;
+    let progressTimer = null;
+
+    function detectBestVideoMime() {
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+        { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
+        { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+        { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+        { mime: 'video/webm', ext: 'webm' }
+      ];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) return c;
+      }
+      return { mime: '', ext: 'webm' };
+    }
+
+    const BEST_FORMAT = detectBestVideoMime();
+
+    function addDays(baseDateStr, days) {
+      const d = new Date(baseDateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function buildCaption(q) {
+      const url = document.getElementById('bookUrl').value.trim();
+      return `${q.text}\n\nGrab my book "Why You Can't Pay Attention" → ${url}\n#WhyYouCantPayAttention #Focus #Attention #AviralPathak #Students`;
+    }
+
+    function init() {
+      // Dated from today (Dec 25, 2026)
+      document.getElementById('startDate').value = '2026-12-25';
+      document.getElementById('formatBadge').textContent =
+        BEST_FORMAT.ext === 'mp4'
+          ? `Native browser MP4 recording supported (${BEST_FORMAT.mime})`
+          : `Browser exports .${BEST_FORMAT.ext} (Chrome/Safari versions with H.264 support export native .mp4)`;
+      renderList();
+      selectQuote(0);
+    }
+
+    function selectQuote(idx) {
+      activeIndex = idx;
+      const q = QUOTES[idx];
+      document.getElementById('activeNum').textContent = q.id;
+      document.getElementById('previewText').textContent = q.text;
+      const start = document.getElementById('startDate').value;
+      if (start) document.getElementById('activeDateBadge').textContent = addDays(start, idx);
+      updateCaptionBox();
+      renderList();
+    }
+
+    function updateCaptionBox() {
+      const q = QUOTES[activeIndex];
+      if (!q) return;
+      document.getElementById('captionPreview').value = buildCaption(q);
+    }
+
+    function copyActiveCaption() {
+      const q = QUOTES[activeIndex];
+      const text = buildCaption(q);
+      navigator.clipboard?.writeText(text).catch(() => {});
+      setStatus(`Caption copied for Quote #${q.id}!`);
+    }
+
+    function renderList() {
+      const query = document.getElementById('searchBox').value.trim().toLowerCase();
+      const start = document.getElementById('startDate').value;
+      const container = document.getElementById('quotesList');
+      container.innerHTML = '';
+
+      QUOTES.forEach((q, idx) => {
+        if (query && !q.text.toLowerCase().includes(query) && !q.tag.toLowerCase().includes(query)) return;
+        const row = document.createElement('div');
+        const active = idx === activeIndex;
+        const dateStr = start ? addDays(start, idx) : '';
+        row.className = `cursor-pointer rounded-xl border p-3 transition ${
+          active ? 'border-limeaccent bg-limeaccent/5' : 'border-slate-800 bg-pitch hover:border-slate-600'
+        }`;
+        row.onclick = () => selectQuote(idx);
+        row.innerHTML = `
+          <div class="mb-1 flex items-center justify-between text-[10px]">
+            <span class="font-bold text-cyanaccent">#${q.id} · ${q.tag}</span>
+            <span class="font-mono text-slate-400">${dateStr}</span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-200">${escapeHtml(q.text)}</p>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function loadAvatar(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('previewAvatar');
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        document.getElementById('avatarFallback').style.display = 'none';
+        setStatus('Custom avatar loaded.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadAudio(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('bgAudio').src = URL.createObjectURL(file);
+      setStatus(`Audio loaded: ${file.name}`);
+    }
+
+    function previewWithAudio() {
+      const el = document.getElementById('reelCardContent');
+      const bar = document.getElementById('previewProgress');
+      const audio = document.getElementById('bgAudio');
+
+      el.classList.remove('fade-reel');
+      void el.offsetWidth;
+      el.classList.add('fade-reel');
+
+      clearInterval(progressTimer);
+      bar.style.width = '0%';
+      const start = Date.now();
+
+      if (audio.src) {
+        audio.currentTime = 0;
+        audio.volume = 0;
+        audio.play().catch(() => {});
+      }
+
+      progressTimer = setInterval(() => {
+        const elapsed = Date.now() - start;
+        bar.style.width = `${Math.min(100, (elapsed / 10000) * 100)}%`;
+        if (!audio.paused) {
+          if (elapsed < 1000) audio.volume = Math.min(1, elapsed / 1000);
+          else if (elapsed > 9000) audio.volume = Math.max(0, (10000 - elapsed) / 1000);
+          else audio.volume = 1;
+        }
+        if (elapsed >= 10000) {
+          clearInterval(progressTimer);
+          audio.pause();
+          audio.currentTime = 0;
+        }
+      }, 50);
+    }
+
+    function downloadQuotesJson() {
+      const start = document.getElementById('startDate').value;
+      const payload = QUOTES.map((q, idx) => ({
+        id: q.id,
+        publish_date: start ? addDays(start, idx) : '',
+        tag: q.tag,
+        text: q.text,
+        caption: buildCaption(q),
+        posted: false
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'why_you_cant_pay_attention_quotes.json';
+      a.click();
+    }
+
+    function renderReelBlob(quoteObj) {
+      return new Promise((resolve) => {
+        const canvas = document.getElementById('exportCanvas');
+        const ctx = canvas.getContext('2d');
+        const avatarImg = document.getElementById('previewAvatar');
+        const coverImg = document.getElementById('bookCoverImg');
+
+        const hasAvatar = avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0 && avatarImg.style.display !== 'none';
+        const hasCover = coverImg && coverImg.complete && coverImg.naturalWidth > 0;
+
+        const stream = canvas.captureStream(30);
+        const options = BEST_FORMAT.mime ? { mimeType: BEST_FORMAT.mime } : {};
+        const recorder = new MediaRecorder(stream, options);
+        const chunks = [];
+        recorder.ondataavailable = ev => { if (ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = () => resolve(new Blob(chunks, { type: BEST_FORMAT.mime || 'video/webm' }));
+
+        recorder.start();
+        const durationMs = 10000;
+        const start = performance.now();
+
+        function wrapText(text, maxWidth) {
+          ctx.font = '400 50px Inter, system-ui, sans-serif';
+          const words = text.split(' ');
+          const lines = [];
+          let line = '';
+          for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        function draw(now) {
+          const elapsed = now - start;
+          let alpha = 1;
+          if (elapsed < 1000) alpha = elapsed / 1000;
+          else if (elapsed > 9000) alpha = Math.max(0, (10000 - elapsed) / 1000);
+
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, 1080, 1920);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          const mx = 100;
+          const lines = wrapText(quoteObj.text, 1080 - mx * 2);
+          const lineH = 72;
+          const totalH = 120 + 60 + lines.length * lineH;
+          const sy = (1920 - totalH) / 2 - 60;
+
+          if (hasAvatar) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(mx + 60, sy + 60, 60, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(avatarImg, mx, sy, 120, 120);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(mx + 60, sy + 60, 60, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#f5f5f5';
+          ctx.font = '700 40px Inter, system-ui, sans-serif';
+          ctx.fillText('Aviral Pathak', mx + 148, sy + 52);
+          const nw = ctx.measureText('Aviral Pathak').width;
+
+          ctx.fillStyle = '#1d9bf0';
+          ctx.beginPath();
+          ctx.arc(mx + 148 + nw + 28, sy + 39, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(mx + 148 + nw + 21, sy + 39);
+          ctx.lineTo(mx + 148 + nw + 27, sy + 45);
+          ctx.lineTo(mx + 148 + nw + 37, sy + 33);
+          ctx.stroke();
+
+          ctx.fillStyle = '#9ca3af';
+          ctx.font = '400 32px Inter, system-ui, sans-serif';
+          ctx.fillText('@aviral_pathak_', mx + 148, sy + 96);
+
+          ctx.fillStyle = '#f5f5f5';
+          ctx.font = '400 50px Inter, system-ui, sans-serif';
+          let cy = sy + 120 + 60 + 36;
+          lines.forEach(l => { ctx.fillText(l, mx, cy); cy += lineH; });
+
+          // Book Cover + Buy CTA
+          const bx = 100, by = 1610, bw = 880, bh = 160;
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 24);
+          ctx.fill();
+          ctx.stroke();
+
+          if (hasCover) ctx.drawImage(coverImg, bx + 24, by + 20, 82, 120);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 30px Inter, system-ui, sans-serif';
+          ctx.fillText("Why You Can't Pay Attention", bx + 132, by + 68);
+          ctx.fillStyle = '#C5FF00';
+          ctx.font = '600 24px Inter, system-ui, sans-serif';
+          ctx.fillText('Get the book → link in bio', bx + 132, by + 112);
+
+          ctx.restore();
+          if (elapsed < durationMs) requestAnimationFrame(draw);
+          else recorder.stop();
+        }
+        requestAnimationFrame(draw);
+      });
+    }
+
+    function downloadLocal(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    function blobToBase64(blob) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function maybeUploadDrive(blob, filename, publishDate, quoteId, caption) {
+      const url = document.getElementById('gasUrl').value.trim();
+      if (!url) return;
+      const base64 = await blobToBase64(blob);
+      const payload = JSON.stringify({
+        filename,
+        mimeType: BEST_FORMAT.mime || 'video/webm',
+        base64,
+        publishDate,
+        quoteId,
+        caption
+      });
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload
+        });
+      } catch {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: payload
+        });
+      }
+    }
+
+    async function exportSingleVideo() {
+      const btn = document.getElementById('singleBtn');
+      btn.disabled = true;
+      const q = QUOTES[activeIndex];
+      const pubDate = addDays(document.getElementById('startDate').value, activeIndex);
+      const filename = `${pubDate}_attention_quote_${String(q.id).padStart(3, '0')}.${BEST_FORMAT.ext}`;
+      const caption = buildCaption(q);
+
+      navigator.clipboard?.writeText(caption).catch(() => {});
+      setStatus(`Rendering ${filename}...`);
+      const blob = await renderReelBlob(q);
+      downloadLocal(blob, filename);
+      await maybeUploadDrive(blob, filename, pubDate, q.id, caption);
+      setStatus(`Done! Saved ${filename} & copied caption.`);
+      btn.disabled = false;
+    }
+
+    async function runBatchExport() {
+      const from = Math.max(1, parseInt(document.getElementById('batchFrom').value, 10) || 1);
+      const to = Math.min(QUOTES.length, parseInt(document.getElementById('batchTo').value, 10) || from);
+      const btn = document.getElementById('batchBtn');
+      const bar = document.getElementById('batchProgress');
+      btn.disabled = true;
+
+      const total = Math.max(1, to - from + 1);
+      for (let i = from - 1; i < to; i++) {
+        selectQuote(i);
+        const q = QUOTES[i];
+        const pubDate = addDays(document.getElementById('startDate').value, i);
+        const filename = `${pubDate}_attention_quote_${String(q.id).padStart(3, '0')}.${BEST_FORMAT.ext}`;
+        const caption = buildCaption(q);
+
+        setStatus(`(${i - from + 2}/${total}) Rendering ${filename}...`);
+        const blob = await renderReelBlob(q);
+        downloadLocal(blob, filename);
+        await maybeUploadDrive(blob, filename, pubDate, q.id, caption);
+        bar.style.width = `${Math.round(((i - from + 2) / total) * 100)}%`;
+      }
+      setStatus(`Batch complete (${total} Reels exported).`);
+      btn.disabled = false;
+    }
+
+    function setStatus(msg) { document.getElementById('statusMsg').textContent = msg; }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    init();
+  </script>
+</body>
+</html>
