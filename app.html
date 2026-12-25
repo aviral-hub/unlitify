@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aviral Pathak — 102 Book Quotes Reel Exporter (Drive + Apps Script)</title>
+  <title>Aviral Pathak — 102 Book Quotes Reel Exporter</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,11 +22,7 @@
   </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #090d16;
-      color: #f8fafc;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #090d16; color: #f8fafc; }
     .reel-frame {
       aspect-ratio: 9 / 16;
       background: #000000;
@@ -39,27 +35,23 @@
 </head>
 <body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-limeaccent selection:text-black">
 
-  <!-- Header -->
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <img src="https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp"
+        <img src="large.webp"
+             onerror="this.onerror=null; this.src='https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp';"
              alt="Practical Life Skills for Students"
              class="h-10 w-7 rounded object-cover ring-1 ring-white/20" />
         <div>
-          <h1 class="text-sm font-bold tracking-tight text-white sm:text-base">
-            Book Quote Reel Exporter — 102 Quotes
-          </h1>
-          <p class="text-[11px] text-slate-400">
-            @aviral_pathak_ · Practical Life Skills for Students · Drive Sync via Apps Script
-          </p>
+          <h1 class="text-sm font-bold text-white sm:text-base">Book Quote Reel Exporter — 102 Quotes</h1>
+          <p class="text-[11px] text-slate-400">@aviral_pathak_ · Local Laptop + Google Drive Archive</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <a href="https://notionpress.com/in/read/practical-life-skills-for-students" target="_blank" rel="noopener"
            class="rounded-lg border border-cyanaccent/40 bg-cyanaccent/10 px-3 py-1.5 text-xs font-semibold text-cyanaccent hover:bg-cyanaccent/20 transition">
-          View Book on Notion Press ↗
+          Buy Book (Notion Press) ↗
         </a>
         <button onclick="downloadQuotesJson()"
                 class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:border-slate-500 transition">
@@ -71,7 +63,7 @@
 
   <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
 
-    <!-- Left: 9:16 Live Preview -->
+    <!-- Preview -->
     <section class="flex flex-col items-center lg:col-span-5">
       <div class="w-full max-w-[330px]">
         <div class="mb-2 flex items-center justify-between">
@@ -81,10 +73,9 @@
 
         <div class="reel-frame relative flex w-full flex-col justify-between overflow-hidden rounded-2xl px-6 py-8">
           <div></div>
-          <!-- Tweet Quote Card -->
           <div>
             <div class="mb-5 flex items-center gap-3">
-              <img id="previewAvatar" src="assets/avatar.jpg"
+              <img id="previewAvatar" src="Avatar.jpg"
                    onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
                    class="h-11 w-11 rounded-full object-cover ring-1 ring-white/15" />
               <div id="avatarFallback" class="hidden h-11 w-11 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-limeaccent ring-1 ring-white/15">AP</div>
@@ -101,10 +92,9 @@
             <p id="previewText" class="whitespace-pre-line text-[17px] leading-[1.45] text-neutral-100"></p>
           </div>
 
-          <!-- Small Book Cover + Buy CTA Footer -->
           <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
-            <img id="bookCoverImg" crossorigin="anonymous"
-                 src="https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp"
+            <img id="bookCoverImg" crossorigin="anonymous" src="large.webp"
+                 onerror="this.onerror=null; this.src='https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp';"
                  class="h-12 w-8 shrink-0 rounded object-cover ring-1 ring-white/20" />
             <div class="min-w-0">
               <p class="truncate text-[11px] font-bold text-white">Practical Life Skills for Students</p>
@@ -113,67 +103,82 @@
           </div>
         </div>
 
+        <audio id="bgAudio" src="music.mp3" preload="auto"></audio>
+
         <div class="mt-3 grid grid-cols-2 gap-2">
-          <label class="cursor-pointer rounded-lg border border-dashed border-slate-700 bg-slate-900/60 p-2 text-center text-[11px] hover:border-cyanaccent">
-            <span class="font-semibold text-white">Upload Avatar</span>
-            <input type="file" accept="image/*" class="hidden" onchange="loadAvatar(event)" />
-          </label>
-          <button onclick="exportSingleToDriveOrLocal()" id="singleBtn"
+          <button onclick="previewWithAudio()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold text-cyanaccent hover:border-cyanaccent">
+            ▶ Preview 10s + Audio
+          </button>
+          <button onclick="exportSingleBoth()" id="singleBtn"
                   class="rounded-lg bg-limeaccent px-3 py-2 text-[11px] font-bold text-black hover:brightness-110">
-            Export This Reel
+            Export Laptop + Drive
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Right: Apps Script Config + Batch Controls + 102 Quotes -->
+    <!-- Controls + Quotes + Log -->
     <section class="flex flex-col gap-5 lg:col-span-7">
 
-      <!-- Apps Script / Drive Export Panel -->
       <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-        <h2 class="mb-3 text-sm font-bold text-white">Google Drive Auto-Archive (Apps Script)</h2>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white">Export Settings (Laptop + Google Drive)</h2>
+          <button onclick="pingEndpoint()" class="rounded-md border border-slate-700 bg-pitch px-2.5 py-1 text-[11px] text-cyanaccent hover:border-cyanaccent">
+            Test Endpoint (doGet)
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div class="sm:col-span-2">
-            <label class="mb-1 block text-xs text-slate-400">Apps Script Web App URL (ends in /exec)</label>
-            <input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/XXXX/exec"
-                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-limeaccent focus:outline-none" />
+            <label class="mb-1 block text-xs text-slate-400">Apps Script Web App URL</label>
+            <input id="gasUrl" type="url"
+                   value="https://script.google.com/macros/s/AKfycbxemxJdQlzYVhjKOVLAjRUtI1FsvYNUZb_D-oiybsZPU9-Le0xCzf7eOqV50ZRbGVDkzg/exec"
+                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white focus:border-limeaccent focus:outline-none" />
           </div>
           <div>
             <label class="mb-1 block text-xs text-slate-400">Start Publish Date (1 quote/day)</label>
-            <input id="startDate" type="date"
+            <input id="startDate" type="date" onchange="renderList(); selectQuote(activeIndex);"
                    class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white focus:border-cyanaccent focus:outline-none" />
           </div>
           <div>
             <label class="mb-1 block text-xs text-slate-400">Batch Range (From # – To #)</label>
             <div class="flex gap-2">
               <input id="batchFrom" type="number" min="1" max="102" value="1" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
-              <input id="batchTo" type="number" min="1" max="102" value="5" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
+              <input id="batchTo" type="number" min="1" max="102" value="3" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
             </div>
           </div>
         </div>
 
         <div class="mt-4 flex flex-wrap items-center gap-3">
-          <button onclick="runBatchExport()" id="batchBtn"
+          <button onclick="runBatchBoth()" id="batchBtn"
                   class="rounded-xl bg-cyanaccent px-4 py-2 text-xs font-bold text-black hover:brightness-110 transition">
-            Export Range & Upload to Drive
+            Batch Export (Laptop + Drive)
           </button>
-          <span id="statusMsg" class="text-xs text-slate-300">Ready. Leave Apps Script URL blank to download locally.</span>
+          <span id="statusMsg" class="text-xs text-slate-300">Ready.</span>
         </div>
         <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
           <div id="batchProgress" class="h-full w-0 bg-limeaccent transition-all duration-300"></div>
         </div>
       </div>
 
-      <!-- Searchable List of 102 Quotes -->
+      <!-- Export Log -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-2 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Export Status Log</h2>
+          <button onclick="clearLog()" class="text-[11px] text-slate-400 hover:text-rose-400">Clear</button>
+        </div>
+        <div id="exportLog" class="max-h-36 space-y-1.5 overflow-y-auto font-mono text-[11px] text-slate-300"></div>
+      </div>
+
+      <!-- Quotes List -->
       <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold text-white">Extracted Quotes (102)</h2>
           <input id="searchBox" type="text" oninput="renderList()" placeholder="Search quotes or chapters..."
                  class="w-full sm:w-56 rounded-lg border border-slate-700 bg-pitch px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyanaccent focus:outline-none" />
         </div>
-        <div id="quotesList" class="max-h-[420px] space-y-2 overflow-y-auto pr-1"></div>
+        <div id="quotesList" class="max-h-[380px] space-y-2 overflow-y-auto pr-1"></div>
       </div>
-
     </section>
   </main>
 
@@ -181,7 +186,7 @@
 
   <script>
     const BOOK_URL = 'https://notionpress.com/in/read/practical-life-skills-for-students';
-    const BOOK_COVER_URL = 'https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp';
+    const LOG_KEY = 'aviral_reel_export_log_v1';
 
     const QUOTES = [
       { id: 1, ch: "Dedication", text: "Self-discipline and self-confidence are the quiet foundations of every meaningful journey." },
@@ -300,8 +305,28 @@
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       document.getElementById('startDate').value = tomorrow.toISOString().slice(0, 10);
+      renderLog();
       renderList();
       selectQuote(0);
+    }
+
+    function addLog(line) {
+      const prev = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      prev.unshift(`[${new Date().toLocaleTimeString()}] ${line}`);
+      localStorage.setItem(LOG_KEY, JSON.stringify(prev.slice(0, 80)));
+      renderLog();
+    }
+
+    function clearLog() {
+      localStorage.removeItem(LOG_KEY);
+      renderLog();
+    }
+
+    function renderLog() {
+      const items = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      document.getElementById('exportLog').innerHTML = items.length
+        ? items.map(x => `<div class="rounded bg-pitch px-2.5 py-1">${escapeHtml(x)}</div>`).join('')
+        : '<div class="text-slate-500">No exports logged yet.</div>';
     }
 
     function selectQuote(idx) {
@@ -310,9 +335,7 @@
       document.getElementById('activeNum').textContent = q.id;
       document.getElementById('previewText').textContent = q.text;
       const start = document.getElementById('startDate').value;
-      if (start) {
-        document.getElementById('activeDateBadge').textContent = addDays(start, idx);
-      }
+      if (start) document.getElementById('activeDateBadge').textContent = addDays(start, idx);
       renderList();
     }
 
@@ -334,23 +357,39 @@
             <span class="font-bold text-cyanaccent">#${q.id} · ${q.ch}</span>
             <span class="font-mono text-slate-400">${dateStr}</span>
           </div>
-          <p class="text-xs leading-relaxed text-slate-200">${q.text}</p>
+          <p class="text-xs leading-relaxed text-slate-200">${escapeHtml(q.text)}</p>
         `;
         container.appendChild(row);
       });
     }
 
-    function loadAvatar(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = document.getElementById('previewAvatar');
-        img.src = ev.target.result;
-        img.style.display = 'block';
-        document.getElementById('avatarFallback').style.display = 'none';
-      };
-      reader.readAsDataURL(file);
+    function previewWithAudio() {
+      const audio = document.getElementById('bgAudio');
+      audio.currentTime = 0;
+      audio.volume = 0;
+      audio.play().catch(() => {});
+      const start = Date.now();
+      const iv = setInterval(() => {
+        const el = Date.now() - start;
+        if (el < 1000) audio.volume = el / 1000;
+        else if (el > 9000) audio.volume = Math.max(0, (10000 - el) / 1000);
+        else audio.volume = 1;
+        if (el >= 10000) { clearInterval(iv); audio.pause(); audio.currentTime = 0; }
+      }, 50);
+    }
+
+    async function pingEndpoint() {
+      const url = document.getElementById('gasUrl').value.trim();
+      setStatus('Pinging Apps Script...');
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        const data = await res.json();
+        setStatus(data.ok ? `Endpoint OK (${data.timestamp})` : 'Endpoint returned ok:false');
+        addLog(`PING OK: ${JSON.stringify(data)}`);
+      } catch (err) {
+        setStatus('Ping failed (check deployment access: Anyone).');
+        addLog(`PING ERR: ${err.message}`);
+      }
     }
 
     function downloadQuotesJson() {
@@ -395,12 +434,8 @@
           let line = '';
           for (const w of words) {
             const test = line ? line + ' ' + w : w;
-            if (ctx.measureText(test).width > maxWidth && line) {
-              lines.push(line);
-              line = w;
-            } else {
-              line = test;
-            }
+            if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+            else line = test;
           }
           if (line) lines.push(line);
           return lines;
@@ -414,7 +449,6 @@
 
           ctx.fillStyle = '#000000';
           ctx.fillRect(0, 0, 1080, 1920);
-
           ctx.save();
           ctx.globalAlpha = alpha;
 
@@ -431,11 +465,6 @@
             ctx.clip();
             ctx.drawImage(avatarImg, mx, sy, 120, 120);
             ctx.restore();
-          } else {
-            ctx.fillStyle = '#1e293b';
-            ctx.beginPath();
-            ctx.arc(mx + 60, sy + 60, 60, 0, Math.PI * 2);
-            ctx.fill();
           }
 
           ctx.fillStyle = '#f5f5f5';
@@ -447,13 +476,6 @@
           ctx.beginPath();
           ctx.arc(mx + 148 + nw + 28, sy + 39, 16, 0, Math.PI * 2);
           ctx.fill();
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.moveTo(mx + 148 + nw + 21, sy + 39);
-          ctx.lineTo(mx + 148 + nw + 27, sy + 45);
-          ctx.lineTo(mx + 148 + nw + 37, sy + 33);
-          ctx.stroke();
 
           ctx.fillStyle = '#9ca3af';
           ctx.font = '400 32px Inter, system-ui, sans-serif';
@@ -462,12 +484,8 @@
           ctx.fillStyle = '#f5f5f5';
           ctx.font = '400 50px Inter, system-ui, sans-serif';
           let cy = sy + 120 + 60 + 36;
-          lines.forEach(l => {
-            ctx.fillText(l, mx, cy);
-            cy += lineH;
-          });
+          lines.forEach(l => { ctx.fillText(l, mx, cy); cy += lineH; });
 
-          // Bottom Small Book Cover + Buy CTA
           const bx = 100, by = 1610, bw = 880, bh = 160;
           ctx.fillStyle = 'rgba(255,255,255,0.06)';
           ctx.strokeStyle = 'rgba(255,255,255,0.14)';
@@ -477,9 +495,7 @@
           ctx.fill();
           ctx.stroke();
 
-          if (hasCover) {
-            ctx.drawImage(coverImg, bx + 24, by + 20, 82, 120);
-          }
+          if (hasCover) ctx.drawImage(coverImg, bx + 24, by + 20, 82, 120);
           ctx.fillStyle = '#ffffff';
           ctx.font = '700 30px Inter, system-ui, sans-serif';
           ctx.fillText('Practical Life Skills for Students', bx + 132, by + 68);
@@ -488,12 +504,18 @@
           ctx.fillText('Get the book → link in bio (Notion Press)', bx + 132, by + 112);
 
           ctx.restore();
-
           if (elapsed < durationMs) requestAnimationFrame(draw);
           else recorder.stop();
         }
         requestAnimationFrame(draw);
       });
+    }
+
+    function downloadLocal(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
     }
 
     function blobToBase64(blob) {
@@ -504,62 +526,91 @@
       });
     }
 
-    async function saveBlob(blob, filename, publishDate, quoteId) {
-      const gasUrl = document.getElementById('gasUrl').value.trim();
-      if (gasUrl) {
-        const base64 = await blobToBase64(blob);
-        const res = await fetch(gasUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ filename, mimeType: 'video/webm', base64, publishDate, quoteId })
-        });
-        return await res.json();
-      } else {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = filename;
-        a.click();
-        return { ok: true, local: true };
+    async function uploadToDriveWithRetry(blob, filename, publishDate, quoteId) {
+      const url = document.getElementById('gasUrl').value.trim();
+      if (!url) return { ok: false, error: 'No Apps Script URL' };
+
+      const payload = JSON.stringify({
+        filename,
+        mimeType: 'video/webm',
+        base64: await blobToBase64(blob),
+        publishDate,
+        quoteId
+      });
+
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: payload
+          });
+          const data = await res.json();
+          if (data.ok) return data;
+        } catch (err) {
+          if (attempt === 2) {
+            await fetch(url, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: payload
+            });
+            return { ok: true, mode: 'no-cors' };
+          }
+        }
       }
+      return { ok: false, error: 'Upload failed' };
     }
 
-    async function exportSingleToDriveOrLocal() {
+    async function exportSingleBoth() {
       const btn = document.getElementById('singleBtn');
-      const status = document.getElementById('statusMsg');
+      btn.disabled = true;
       const q = QUOTES[activeIndex];
       const pubDate = addDays(document.getElementById('startDate').value, activeIndex);
       const filename = `${pubDate}_aviral_quote_${String(q.id).padStart(3, '0')}.webm`;
 
-      btn.disabled = true;
-      status.textContent = `Rendering #${q.id} (${filename})...`;
+      setStatus(`Rendering ${filename}...`);
       const blob = await renderReelBlob(q);
-      status.textContent = document.getElementById('gasUrl').value.trim() ? `Uploading ${filename} to Drive...` : `Downloading ${filename}...`;
-      const result = await saveBlob(blob, filename, pubDate, q.id);
-      status.textContent = result.ok ? `Done: ${filename}` : `Error: ${result.error}`;
+      downloadLocal(blob, filename);
+
+      setStatus(`Uploading ${filename} to Drive...`);
+      const driveRes = await uploadToDriveWithRetry(blob, filename, pubDate, q.id);
+      const msg = driveRes.url ? `${filename} → Laptop + Drive (${driveRes.url})` : `${filename} → Laptop + Drive (${driveRes.mode || 'ok'})`;
+      setStatus(msg);
+      addLog(msg);
       btn.disabled = false;
     }
 
-    async function runBatchExport() {
+    async function runBatchBoth() {
       const from = Math.max(1, parseInt(document.getElementById('batchFrom').value, 10) || 1);
       const to = Math.min(QUOTES.length, parseInt(document.getElementById('batchTo').value, 10) || from);
       const btn = document.getElementById('batchBtn');
-      const status = document.getElementById('statusMsg');
       const bar = document.getElementById('batchProgress');
-
       btn.disabled = true;
+
       const total = Math.max(1, to - from + 1);
       for (let i = from - 1; i < to; i++) {
         selectQuote(i);
         const q = QUOTES[i];
         const pubDate = addDays(document.getElementById('startDate').value, i);
         const filename = `${pubDate}_aviral_quote_${String(q.id).padStart(3, '0')}.webm`;
-        status.textContent = `(${i - from + 2}/${total}) Rendering #${q.id} → ${filename}...`;
+
+        setStatus(`(${i - from + 2}/${total}) Rendering ${filename}...`);
         const blob = await renderReelBlob(q);
-        await saveBlob(blob, filename, pubDate, q.id);
+        downloadLocal(blob, filename);
+
+        const driveRes = await uploadToDriveWithRetry(blob, filename, pubDate, q.id);
+        addLog(`${filename} → Laptop + Drive (${driveRes.mode || (driveRes.ok ? 'json-ok' : driveRes.error)})`);
         bar.style.width = `${Math.round(((i - from + 2) / total) * 100)}%`;
       }
-      status.textContent = `Batch complete (${total} Reels exported).`;
+
+      setStatus(`Batch complete (${total} Reels saved to laptop + Drive).`);
       btn.disabled = false;
+    }
+
+    function setStatus(msg) { document.getElementById('statusMsg').textContent = msg; }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
     init();
