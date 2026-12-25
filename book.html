@@ -53,7 +53,8 @@
   <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-3">
-        <img src="https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp"
+        <img src="book.png"
+             onerror="this.onerror=null; this.src='https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp';"
              alt="Why You Can't Pay Attention"
              class="h-10 w-7 rounded object-cover ring-1 ring-white/20" />
         <div>
@@ -119,7 +120,8 @@
           <!-- Small Book Cover + Buy CTA -->
           <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
             <img id="bookCoverImg" crossorigin="anonymous"
-                 src="https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp"
+                 src="book.png"
+                 onerror="this.onerror=null; this.src='https://d1n4jo9i5084wt.cloudfront.net/cover/1374909/large.webp';"
                  class="h-12 w-8 shrink-0 rounded object-cover ring-1 ring-white/20" />
             <div class="min-w-0">
               <p class="truncate text-[11px] font-bold text-white">Why You Can't Pay Attention</p>
@@ -208,6 +210,9 @@
             Batch Export to Laptop (+ Drive if set)
           </button>
           <span id="statusMsg" class="text-xs text-slate-300">Ready.</span>
+          <button onclick="copyFfmpegCmd()" class="rounded-md border border-slate-700 bg-pitch px-2.5 py-1 text-[11px] text-slate-300 hover:border-limeaccent hover:text-limeaccent">
+            Copy FFmpeg MP4 Cmd
+          </button>
         </div>
         <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
           <div id="batchProgress" class="h-full w-0 bg-limeaccent transition-all duration-300"></div>
@@ -524,12 +529,45 @@
         const hasAvatar = avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0 && avatarImg.style.display !== 'none';
         const hasCover = coverImg && coverImg.complete && coverImg.naturalWidth > 0;
 
-        const stream = canvas.captureStream(30);
+        const canvasStream = canvas.captureStream(30);
+        const tracks = [...canvasStream.getVideoTracks()];
+
+        // Mix music.mp3 with 1s fade-in / 1s fade-out into the MediaRecorder stream when possible
+        let audioCtx = null;
+        const audioEl = document.getElementById('bgAudio');
+        if (audioEl && audioEl.src) {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const dest = audioCtx.createMediaStreamDestination();
+            const audioSource = audioCtx.createMediaElementSource(audioEl);
+            const gainNode = audioCtx.createGain();
+            gainNode.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(1.0, audioCtx.currentTime + 1.0);
+            gainNode.gain.setValueAtTime(1.0, audioCtx.currentTime + 9.0);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 10.0);
+
+            audioSource.connect(gainNode);
+            gainNode.connect(dest);
+            gainNode.connect(audioCtx.destination);
+
+            audioEl.currentTime = 0;
+            audioEl.play().catch(() => {});
+            tracks.push(...dest.stream.getAudioTracks());
+          } catch (e) {
+            // Fallback to video-only if audio context/CORS blocks capture
+          }
+        }
+
+        const stream = new MediaStream(tracks);
         const options = BEST_FORMAT.mime ? { mimeType: BEST_FORMAT.mime } : {};
         const recorder = new MediaRecorder(stream, options);
         const chunks = [];
         recorder.ondataavailable = ev => { if (ev.data.size > 0) chunks.push(ev.data); };
-        recorder.onstop = () => resolve(new Blob(chunks, { type: BEST_FORMAT.mime || 'video/webm' }));
+        recorder.onstop = () => {
+          try { audioEl?.pause(); } catch {}
+          try { audioCtx?.close(); } catch {}
+          resolve(new Blob(chunks, { type: BEST_FORMAT.mime || 'video/webm' }));
+        };
 
         recorder.start();
         const durationMs = 10000;
@@ -715,6 +753,16 @@
       }
       setStatus(`Batch complete (${total} Reels exported).`);
       btn.disabled = false;
+    }
+
+
+    function copyFfmpegCmd() {
+      const q = QUOTES[activeIndex];
+      const pubDate = addDays(document.getElementById('startDate').value, activeIndex);
+      const base = `${pubDate}_attention_quote_${String(q.id).padStart(3, '0')}`;
+      const cmd = `ffmpeg -y -i "${base}.${BEST_FORMAT.ext}" -i "music.mp3" -t 10 -af "afade=t=in:st=0:d=1,afade=t=out:st=9:d=1" -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest -movflags +faststart "${base}.mp4"`;
+      navigator.clipboard?.writeText(cmd).catch(() => {});
+      setStatus('Copied FFmpeg H.264 MP4 + music.mp3 command.');
     }
 
     function setStatus(msg) { document.getElementById('statusMsg').textContent = msg; }
