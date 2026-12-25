@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviral Pathak — 102 Book Quotes Reel Exporter (Drive + Apps Script)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            pitch: '#05070c',
+            limeaccent: '#C5FF00',
+            cyanaccent: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .reel-frame {
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      box-shadow: 0 25px 60px -15px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.12);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-limeaccent selection:text-black">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <img src="https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp"
+             alt="Practical Life Skills for Students"
+             class="h-10 w-7 rounded object-cover ring-1 ring-white/20" />
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-white sm:text-base">
+            Book Quote Reel Exporter — 102 Quotes
+          </h1>
+          <p class="text-[11px] text-slate-400">
+            @aviral_pathak_ · Practical Life Skills for Students · Drive Sync via Apps Script
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://notionpress.com/in/read/practical-life-skills-for-students" target="_blank" rel="noopener"
+           class="rounded-lg border border-cyanaccent/40 bg-cyanaccent/10 px-3 py-1.5 text-xs font-semibold text-cyanaccent hover:bg-cyanaccent/20 transition">
+          View Book on Notion Press ↗
+        </a>
+        <button onclick="downloadQuotesJson()"
+                class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:border-slate-500 transition">
+          Export quotes.json
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+
+    <!-- Left: 9:16 Live Preview -->
+    <section class="flex flex-col items-center lg:col-span-5">
+      <div class="w-full max-w-[330px]">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Preview (#<span id="activeNum">1</span> / 102)</span>
+          <span id="activeDateBadge" class="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-limeaccent">2026-12-26</span>
+        </div>
+
+        <div class="reel-frame relative flex w-full flex-col justify-between overflow-hidden rounded-2xl px-6 py-8">
+          <div></div>
+          <!-- Tweet Quote Card -->
+          <div>
+            <div class="mb-5 flex items-center gap-3">
+              <img id="previewAvatar" src="assets/avatar.jpg"
+                   onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+                   class="h-11 w-11 rounded-full object-cover ring-1 ring-white/15" />
+              <div id="avatarFallback" class="hidden h-11 w-11 items-center justify-center rounded-full bg-slate-800 text-xs font-bold text-limeaccent ring-1 ring-white/15">AP</div>
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="text-[14px] font-bold text-white">Aviral Pathak</span>
+                  <svg class="h-3.5 w-3.5 text-[#1d9bf0]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+                  </svg>
+                </div>
+                <p class="text-[12px] text-neutral-400">@aviral_pathak_</p>
+              </div>
+            </div>
+            <p id="previewText" class="whitespace-pre-line text-[17px] leading-[1.45] text-neutral-100"></p>
+          </div>
+
+          <!-- Small Book Cover + Buy CTA Footer -->
+          <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2.5 backdrop-blur-sm">
+            <img id="bookCoverImg" crossorigin="anonymous"
+                 src="https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp"
+                 class="h-12 w-8 shrink-0 rounded object-cover ring-1 ring-white/20" />
+            <div class="min-w-0">
+              <p class="truncate text-[11px] font-bold text-white">Practical Life Skills for Students</p>
+              <p class="text-[10px] font-semibold text-limeaccent">Get your copy → link in bio (Notion Press)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <label class="cursor-pointer rounded-lg border border-dashed border-slate-700 bg-slate-900/60 p-2 text-center text-[11px] hover:border-cyanaccent">
+            <span class="font-semibold text-white">Upload Avatar</span>
+            <input type="file" accept="image/*" class="hidden" onchange="loadAvatar(event)" />
+          </label>
+          <button onclick="exportSingleToDriveOrLocal()" id="singleBtn"
+                  class="rounded-lg bg-limeaccent px-3 py-2 text-[11px] font-bold text-black hover:brightness-110">
+            Export This Reel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Apps Script Config + Batch Controls + 102 Quotes -->
+    <section class="flex flex-col gap-5 lg:col-span-7">
+
+      <!-- Apps Script / Drive Export Panel -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <h2 class="mb-3 text-sm font-bold text-white">Google Drive Auto-Archive (Apps Script)</h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label class="mb-1 block text-xs text-slate-400">Apps Script Web App URL (ends in /exec)</label>
+            <input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/XXXX/exec"
+                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-limeaccent focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Start Publish Date (1 quote/day)</label>
+            <input id="startDate" type="date"
+                   class="w-full rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white focus:border-cyanaccent focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs text-slate-400">Batch Range (From # – To #)</label>
+            <div class="flex gap-2">
+              <input id="batchFrom" type="number" min="1" max="102" value="1" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
+              <input id="batchTo" type="number" min="1" max="102" value="5" class="w-1/2 rounded-xl border border-slate-700 bg-pitch px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button onclick="runBatchExport()" id="batchBtn"
+                  class="rounded-xl bg-cyanaccent px-4 py-2 text-xs font-bold text-black hover:brightness-110 transition">
+            Export Range & Upload to Drive
+          </button>
+          <span id="statusMsg" class="text-xs text-slate-300">Ready. Leave Apps Script URL blank to download locally.</span>
+        </div>
+        <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="batchProgress" class="h-full w-0 bg-limeaccent transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Searchable List of 102 Quotes -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-white">Extracted Quotes (102)</h2>
+          <input id="searchBox" type="text" oninput="renderList()" placeholder="Search quotes or chapters..."
+                 class="w-full sm:w-56 rounded-lg border border-slate-700 bg-pitch px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-cyanaccent focus:outline-none" />
+        </div>
+        <div id="quotesList" class="max-h-[420px] space-y-2 overflow-y-auto pr-1"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <canvas id="exportCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    const BOOK_URL = 'https://notionpress.com/in/read/practical-life-skills-for-students';
+    const BOOK_COVER_URL = 'https://d1n4jo9i5084wt.cloudfront.net/cover/1392153/large.webp';
+
+    const QUOTES = [
+      { id: 1, ch: "Dedication", text: "Self-discipline and self-confidence are the quiet foundations of every meaningful journey." },
+      { id: 2, ch: "Intro", text: "In today's fast-paced world, the skills required for success extend far beyond the classroom." },
+      { id: 3, ch: "Intro", text: "Academic achievement matters, but practical life skills are what help you thrive in real-world situations." },
+      { id: 4, ch: "Intro", text: "Effective communication helps you express yourself clearly, build trust, and negotiate conflicts." },
+      { id: 5, ch: "Intro", text: "Time management helps you balance responsibilities, meet deadlines, and avoid procrastination." },
+      { id: 6, ch: "Intro", text: "Financial literacy equips you to budget wisely, avoid debt, and plan for your future." },
+      { id: 7, ch: "Intro", text: "Problem-solving enables you to tackle academic and personal challenges with confidence and resilience." },
+      { id: 8, ch: "Intro", text: "Emotional intelligence helps you understand and manage your own emotions and those of others." },
+      { id: 9, ch: "Intro", text: "Mastering life skills builds a sense of accomplishment that fuels lasting confidence and self-esteem." },
+      { id: 10, ch: "Intro", text: "Many employers value leadership, teamwork, and problem-solving far more than memorized answers." },
+      { id: 11, ch: "Intro", text: "When you effectively manage your time, you gain a sense of control that sharply reduces stress." },
+      { id: 12, ch: "Ch 2", text: "Getting good grades and a diploma is important—but it is not the only thing that matters." },
+      { id: 13, ch: "Ch 2", text: "Knowing how to manage your finances, cook your meals, and maintain your space makes you self-sufficient." },
+      { id: 14, ch: "Ch 2", text: "Practical life skills prove you aren't just book smart—you're capable of adapting to real life." },
+      { id: 15, ch: "Ch 2", text: "You don't have to be an expert overnight; start with small steps like creating a simple budget." },
+      { id: 16, ch: "Ch 2", text: "Practical life skills are learned through experience, observation, and deliberate daily action." },
+      { id: 17, ch: "Ch 2", text: "Lacking practical life skills leads to financial instability, missed deadlines, and unnecessary anxiety." },
+      { id: 18, ch: "Ch 2", text: "In entrepreneurship, financial management and networking decide whether your idea survives the market." },
+      { id: 19, ch: "Ch 3", text: "Priority one should be setting attainable, realistic goals and breaking them into smaller tasks." },
+      { id: 20, ch: "Ch 3", text: "Once you decide on your objectives, make a plan of action and assign due dates to every activity." },
+      { id: 21, ch: "Ch 3", text: "SMART goals clarify your direction: Specific, Measurable, Achievable, Relevant, and Time-bound." },
+      { id: 22, ch: "Ch 3", text: "Prioritization means identifying and focusing on the most important tasks before anything else." },
+      { id: 23, ch: "Ch 3", text: "Time blocking gives your focus a home by scheduling specific blocks of time for particular tasks." },
+      { id: 24, ch: "Ch 3", text: "25 minutes of deep focus followed by a 5-minute break beats hours of distracted multitasking." },
+      { id: 25, ch: "Ch 3", text: "Having a clear direction increases motivation and eliminates confusion and uncertainty." },
+      { id: 26, ch: "Ch 3", text: "Setting measurable goals lets you track your progress and adjust your strategy before it's too late." },
+      { id: 27, ch: "Ch 3", text: "Avoid setting vague goals like 'I want to improve'—define the exact outcome you want to see." },
+      { id: 28, ch: "Ch 3", text: "Tackling the most important tasks first stops you from wasting energy on busywork." },
+      { id: 29, ch: "Ch 3", text: "Contrary to popular belief, multitasking actually decreases productivity and increases stress." },
+      { id: 30, ch: "Ch 3", text: "Focus on one task at a time and give it your full, undivided attention." },
+      { id: 31, ch: "Ch 3", text: "Turn off your phone, close unnecessary tabs, and protect a quiet workspace." },
+      { id: 32, ch: "Ch 3", text: "Taking regular breaks recharges your brain and actually increases your total output." },
+      { id: 33, ch: "Ch 3", text: "Saying yes to every request leads to overload and burnout—learn to say no when necessary." },
+      { id: 34, ch: "Ch 3", text: "Effective time management requires practice and discipline, but the results are well worth the effort." },
+      { id: 35, ch: "Ch 4", text: "Effective communication is the key to building trust, understanding, and mutual respect." },
+      { id: 36, ch: "Ch 4", text: "Communication is a two-way street—listen actively before trying to be heard." },
+      { id: 37, ch: "Ch 4", text: "When expressing yourself, be direct, honest, and respectful of the other person." },
+      { id: 38, ch: "Ch 4", text: "Your body language, tone of voice, and facial expressions speak before your words do." },
+      { id: 39, ch: "Ch 4", text: "Be open to feedback and actively seek it out—it's the fastest shortcut to improvement." },
+      { id: 40, ch: "Ch 4", text: "Conflict is inevitable in any relationship; good communication turns it into constructive solutions." },
+      { id: 41, ch: "Ch 4", text: "Good communicators are naturally seen as leaders, problem-solvers, and reliable team players." },
+      { id: 42, ch: "Ch 4", text: "Avoid rambling or overly complex language—stick to clear, simple, direct points." },
+      { id: 43, ch: "Ch 4", text: "Giving thoughtful feedback shows you are an engaged partner, not just a passive listener." },
+      { id: 44, ch: "Ch 4", text: "Fear of speaking often stems from fearing judgment—remember, clarity matters more than perfection." },
+      { id: 45, ch: "Ch 4", text: "Practice makes you confident: seek out group discussions, presentations, and real conversations." },
+      { id: 46, ch: "Ch 5", text: "Managing your money isn't just about making ends meet—it's about setting goals for your future." },
+      { id: 47, ch: "Ch 5", text: "Budgeting may not sound glamorous, but it is one of the most powerful tools for financial freedom." },
+      { id: 48, ch: "Ch 5", text: "Investing wisely grows your wealth—but always do your research because every investment carries risk." },
+      { id: 49, ch: "Ch 5", text: "Live within your means: spend less than you earn to avoid debt and financial anxiety." },
+      { id: 50, ch: "Ch 5", text: "The first step in managing your money is knowing exactly where every rupee is going." },
+      { id: 51, ch: "Ch 5", text: "Differentiate between needs and wants—prioritize survival and growth before impulse buys." },
+      { id: 52, ch: "Ch 5", text: "Plan ahead for irregular expenses so surprises don't push you into unnecessary loans." },
+      { id: 53, ch: "Ch 5", text: "The best shoppers are those who can calmly turn down a purchase they don't actually need." },
+      { id: 54, ch: "Ch 5", text: "Don't compare your spending to others—pay yourself first and protect your peace of mind." },
+      { id: 55, ch: "Ch 5", text: "A budget doesn't restrict your fun; it lets you enjoy spending without breaking the bank." },
+      { id: 56, ch: "Ch 5", text: "Budget now to help future you—less debt today means more freedom tomorrow." },
+      { id: 57, ch: "Ch 5", text: "Track your weekly student budget with one simple formula: (Incomings − Outgoings) ÷ Number of Weeks." },
+      { id: 58, ch: "Ch 6", text: "Show up on time, work diligently, and be willing to put in extra effort when it counts." },
+      { id: 59, ch: "Ch 6", text: "A strong work ethic not only earns trust—it immediately sets you apart from your peers." },
+      { id: 60, ch: "Ch 6", text: "Professionalism means maintaining a positive attitude even in challenging situations." },
+      { id: 61, ch: "Ch 6", text: "Take pride in your work, be reliable, and keep improving—your consistency will not go unnoticed." },
+      { id: 62, ch: "Ch 6", text: "Employers look for candidates who combine technical skill with dependability and adaptability." },
+      { id: 63, ch: "Ch 6", text: "Gurukul teaching reminds us that real education is holistic: intellectual, emotional, and practical." },
+      { id: 64, ch: "Ch 6", text: "Learn by doing—knowledge only becomes power when applied to real-world situations." },
+      { id: 65, ch: "Ch 6", text: "Take ownership of your mistakes and treat constructive criticism as an opportunity to grow." },
+      { id: 66, ch: "Ch 6", text: "Surround yourself with like-minded people who share your standards, goals, and accountability." },
+      { id: 67, ch: "Ch 7", text: "Understand the problem thoroughly before you rush to solve it." },
+      { id: 68, ch: "Ch 7", text: "Identify your own biases and assumptions before making any major decision." },
+      { id: 69, ch: "Ch 7", text: "Break complex problems into smaller parts to uncover the real root cause." },
+      { id: 70, ch: "Ch 7", text: "Generate multiple solutions and weigh each one on its strengths, weaknesses, and consequences." },
+      { id: 71, ch: "Ch 7", text: "Collaborating with others brings perspectives to the table that solo thinking often misses." },
+      { id: 72, ch: "Ch 7", text: "Use logic to spot patterns and evidence to stay objective under pressure." },
+      { id: 73, ch: "Ch 7", text: "In a fast-changing world, critical thinking helps you adapt and thrive in any situation." },
+      { id: 74, ch: "Ch 8", text: "Stress is a natural part of life, but it does not have to control you." },
+      { id: 75, ch: "Ch 8", text: "Chronic stress drains your focus, damages relationships, and leads directly to burnout." },
+      { id: 76, ch: "Ch 8", text: "Prioritizing self-care isn't selfish—it's how you stay sharp enough to perform at your best." },
+      { id: 77, ch: "Ch 8", text: "Simple daily habits—sleep, exercise, mindfulness, and journaling—protect your mental health." },
+      { id: 78, ch: "Ch 8", text: "Breaking your workload into manageable chunks instantly reduces overwhelm." },
+      { id: 79, ch: "Ch 8", text: "Setting clear boundaries protects your work-life balance and prevents exhaustion." },
+      { id: 80, ch: "Ch 8", text: "Don't carry overwhelming stress alone—reaching out for support is a sign of strength." },
+      { id: 81, ch: "Ch 9", text: "Resilience is the capacity to bounce back stronger after every setback and obstacle." },
+      { id: 82, ch: "Ch 9", text: "Having resilience doesn't mean you never struggle—it means you refuse to stay down." },
+      { id: 83, ch: "Ch 9", text: "Emotional intelligence, energy management, relationships, perspective, and priorities build resilience." },
+      { id: 84, ch: "Ch 9", text: "Reframe negative situations as opportunities for growth rather than proof of defeat." },
+      { id: 85, ch: "Ch 9", text: "Acknowledge your emotions when facing adversity, then pivot your energy toward a solution." },
+      { id: 86, ch: "Ch 9", text: "Keep taking small steps forward even when progress feels slow—perseverance compounds." },
+      { id: 87, ch: "Ch 10", text: "Networking isn't just about collecting contacts—it's about building genuine, lasting relationships." },
+      { id: 88, ch: "Ch 10", text: "Learn about other people's goals and look for ways to help them before asking for a favor." },
+      { id: 89, ch: "Ch 10", text: "Start with your existing circle: family, friends, professors, and classmates are a powerful network." },
+      { id: 90, ch: "Ch 10", text: "Don't wait for opportunities to find you—be proactive and introduce yourself to people you admire." },
+      { id: 91, ch: "Ch 10", text: "Always follow up after meeting someone new—a simple thank-you message builds lasting goodwill." },
+      { id: 92, ch: "Ch 10", text: "Be authentic in every interaction; people trust and remember those who are genuinely themselves." },
+      { id: 93, ch: "Ch 10", text: "Focus on providing value over time, not just chasing immediate benefits." },
+      { id: 94, ch: "Ch 11", text: "A clutter-free living space reduces stress and directly boosts your daily productivity." },
+      { id: 95, ch: "Ch 11", text: "Regular maintenance prevents small issues from turning into expensive emergencies." },
+      { id: 96, ch: "Ch 11", text: "Declutter before you clean, and work from top to bottom so you never do the same job twice." },
+      { id: 97, ch: "Ch 11", text: "Home maintenance and cleaning aren't chores—they're essential skills for independence." },
+      { id: 98, ch: "Conclusion", text: "Life skills are not just theoretical concepts; they are practical tools for everyday life." },
+      { id: 99, ch: "Conclusion", text: "The practical skills you practice today will quietly shape the opportunities you earn tomorrow." },
+      { id: 100, ch: "About", text: "Starting a business at 15 taught me that a setback is never the end—it's raw data for your next chapter." },
+      { id: 101, ch: "About", text: "Perseverance, self-education, and a bounce-back attitude outperform talent that quits early." },
+      { id: 102, ch: "Opening", text: "Success is not final, failure is not fatal: it is the courage to continue that counts." }
+    ];
+
+    let activeIndex = 0;
+
+    function addDays(baseDateStr, days) {
+      const d = new Date(baseDateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function init() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('startDate').value = tomorrow.toISOString().slice(0, 10);
+      renderList();
+      selectQuote(0);
+    }
+
+    function selectQuote(idx) {
+      activeIndex = idx;
+      const q = QUOTES[idx];
+      document.getElementById('activeNum').textContent = q.id;
+      document.getElementById('previewText').textContent = q.text;
+      const start = document.getElementById('startDate').value;
+      if (start) {
+        document.getElementById('activeDateBadge').textContent = addDays(start, idx);
+      }
+      renderList();
+    }
+
+    function renderList() {
+      const query = document.getElementById('searchBox').value.trim().toLowerCase();
+      const start = document.getElementById('startDate').value;
+      const container = document.getElementById('quotesList');
+      container.innerHTML = '';
+
+      QUOTES.forEach((q, idx) => {
+        if (query && !q.text.toLowerCase().includes(query) && !q.ch.toLowerCase().includes(query)) return;
+        const row = document.createElement('div');
+        const active = idx === activeIndex;
+        const dateStr = start ? addDays(start, idx) : '';
+        row.className = `cursor-pointer rounded-xl border p-3 transition ${active ? 'border-limeaccent bg-limeaccent/5' : 'border-slate-800 bg-pitch hover:border-slate-600'}`;
+        row.onclick = () => selectQuote(idx);
+        row.innerHTML = `
+          <div class="mb-1 flex items-center justify-between text-[10px]">
+            <span class="font-bold text-cyanaccent">#${q.id} · ${q.ch}</span>
+            <span class="font-mono text-slate-400">${dateStr}</span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-200">${q.text}</p>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function loadAvatar(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('previewAvatar');
+        img.src = ev.target.result;
+        img.style.display = 'block';
+        document.getElementById('avatarFallback').style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadQuotesJson() {
+      const payload = QUOTES.map(q => ({
+        id: q.id,
+        text: q.text,
+        source: q.ch,
+        caption: `${q.text}\n\nRead "Practical Life Skills for Students" → ${BOOK_URL}\n#AviralPathak #PracticalLifeSkills #Students #SelfGrowth`,
+        posted: false
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'quotes.json';
+      a.click();
+    }
+
+    function renderReelBlob(quoteObj) {
+      return new Promise((resolve) => {
+        const canvas = document.getElementById('exportCanvas');
+        const ctx = canvas.getContext('2d');
+        const avatarImg = document.getElementById('previewAvatar');
+        const coverImg = document.getElementById('bookCoverImg');
+
+        const hasAvatar = avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0 && avatarImg.style.display !== 'none';
+        const hasCover = coverImg && coverImg.complete && coverImg.naturalWidth > 0;
+
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+        const chunks = [];
+        recorder.ondataavailable = ev => { if (ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
+
+        recorder.start();
+        const durationMs = 10000;
+        const start = performance.now();
+
+        function wrapText(text, maxWidth) {
+          ctx.font = '400 50px Inter, system-ui, sans-serif';
+          const words = text.split(' ');
+          const lines = [];
+          let line = '';
+          for (const w of words) {
+            const test = line ? line + ' ' + w : w;
+            if (ctx.measureText(test).width > maxWidth && line) {
+              lines.push(line);
+              line = w;
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        function draw(now) {
+          const elapsed = now - start;
+          let alpha = 1;
+          if (elapsed < 1000) alpha = elapsed / 1000;
+          else if (elapsed > 9000) alpha = Math.max(0, (10000 - elapsed) / 1000);
+
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, 1080, 1920);
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+
+          const mx = 100;
+          const lines = wrapText(quoteObj.text, 1080 - mx * 2);
+          const lineH = 72;
+          const totalH = 120 + 60 + lines.length * lineH;
+          const sy = (1920 - totalH) / 2 - 60;
+
+          if (hasAvatar) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(mx + 60, sy + 60, 60, 0, Math.PI * 2);
+            ctx.clip();
+            ctx.drawImage(avatarImg, mx, sy, 120, 120);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(mx + 60, sy + 60, 60, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#f5f5f5';
+          ctx.font = '700 40px Inter, system-ui, sans-serif';
+          ctx.fillText('Aviral Pathak', mx + 148, sy + 52);
+          const nw = ctx.measureText('Aviral Pathak').width;
+
+          ctx.fillStyle = '#1d9bf0';
+          ctx.beginPath();
+          ctx.arc(mx + 148 + nw + 28, sy + 39, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(mx + 148 + nw + 21, sy + 39);
+          ctx.lineTo(mx + 148 + nw + 27, sy + 45);
+          ctx.lineTo(mx + 148 + nw + 37, sy + 33);
+          ctx.stroke();
+
+          ctx.fillStyle = '#9ca3af';
+          ctx.font = '400 32px Inter, system-ui, sans-serif';
+          ctx.fillText('@aviral_pathak_', mx + 148, sy + 96);
+
+          ctx.fillStyle = '#f5f5f5';
+          ctx.font = '400 50px Inter, system-ui, sans-serif';
+          let cy = sy + 120 + 60 + 36;
+          lines.forEach(l => {
+            ctx.fillText(l, mx, cy);
+            cy += lineH;
+          });
+
+          // Bottom Small Book Cover + Buy CTA
+          const bx = 100, by = 1610, bw = 880, bh = 160;
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, bw, bh, 24);
+          ctx.fill();
+          ctx.stroke();
+
+          if (hasCover) {
+            ctx.drawImage(coverImg, bx + 24, by + 20, 82, 120);
+          }
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 30px Inter, system-ui, sans-serif';
+          ctx.fillText('Practical Life Skills for Students', bx + 132, by + 68);
+          ctx.fillStyle = '#C5FF00';
+          ctx.font = '600 24px Inter, system-ui, sans-serif';
+          ctx.fillText('Get the book → link in bio (Notion Press)', bx + 132, by + 112);
+
+          ctx.restore();
+
+          if (elapsed < durationMs) requestAnimationFrame(draw);
+          else recorder.stop();
+        }
+        requestAnimationFrame(draw);
+      });
+    }
+
+    function blobToBase64(blob) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function saveBlob(blob, filename, publishDate, quoteId) {
+      const gasUrl = document.getElementById('gasUrl').value.trim();
+      if (gasUrl) {
+        const base64 = await blobToBase64(blob);
+        const res = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ filename, mimeType: 'video/webm', base64, publishDate, quoteId })
+        });
+        return await res.json();
+      } else {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+        return { ok: true, local: true };
+      }
+    }
+
+    async function exportSingleToDriveOrLocal() {
+      const btn = document.getElementById('singleBtn');
+      const status = document.getElementById('statusMsg');
+      const q = QUOTES[activeIndex];
+      const pubDate = addDays(document.getElementById('startDate').value, activeIndex);
+      const filename = `${pubDate}_aviral_quote_${String(q.id).padStart(3, '0')}.webm`;
+
+      btn.disabled = true;
+      status.textContent = `Rendering #${q.id} (${filename})...`;
+      const blob = await renderReelBlob(q);
+      status.textContent = document.getElementById('gasUrl').value.trim() ? `Uploading ${filename} to Drive...` : `Downloading ${filename}...`;
+      const result = await saveBlob(blob, filename, pubDate, q.id);
+      status.textContent = result.ok ? `Done: ${filename}` : `Error: ${result.error}`;
+      btn.disabled = false;
+    }
+
+    async function runBatchExport() {
+      const from = Math.max(1, parseInt(document.getElementById('batchFrom').value, 10) || 1);
+      const to = Math.min(QUOTES.length, parseInt(document.getElementById('batchTo').value, 10) || from);
+      const btn = document.getElementById('batchBtn');
+      const status = document.getElementById('statusMsg');
+      const bar = document.getElementById('batchProgress');
+
+      btn.disabled = true;
+      const total = Math.max(1, to - from + 1);
+      for (let i = from - 1; i < to; i++) {
+        selectQuote(i);
+        const q = QUOTES[i];
+        const pubDate = addDays(document.getElementById('startDate').value, i);
+        const filename = `${pubDate}_aviral_quote_${String(q.id).padStart(3, '0')}.webm`;
+        status.textContent = `(${i - from + 2}/${total}) Rendering #${q.id} → ${filename}...`;
+        const blob = await renderReelBlob(q);
+        await saveBlob(blob, filename, pubDate, q.id);
+        bar.style.width = `${Math.round(((i - from + 2) / total) * 100)}%`;
+      }
+      status.textContent = `Batch complete (${total} Reels exported).`;
+      btn.disabled = false;
+    }
+
+    init();
+  </script>
+</body>
+</html>
