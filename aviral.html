@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviral Pathak — Daily Quote Reel Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090d16',
+            pitch: '#05070c',
+            limeaccent: '#C5FF00',
+            cyanaccent: '#38bdf8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090d16;
+      color: #f8fafc;
+    }
+    .reel-frame {
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .fade-reel {
+      animation: reelFade 10s ease-in-out forwards;
+    }
+    @keyframes reelFade {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #090d16; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-slate-100 antialiased selection:bg-limeaccent selection:text-black">
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-limeaccent text-black font-extrabold text-sm">
+          AP
+        </div>
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-white sm:text-base">
+            Aviral Quote Reel Studio
+          </h1>
+          <p class="text-[11px] text-slate-400">
+            @aviral_pathak_ · Daily 7:00 PM IST (13:30 UTC) · GitHub Actions + Drive + IG
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400 sm:inline-flex">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          10s Fade-In / Out
+        </span>
+        <button onclick="downloadQuotesJson()" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:border-cyanaccent hover:text-cyanaccent transition">
+          Export quotes.json
+        </button>
+        <button onclick="downloadWebmReel()" id="exportVideoBtn" class="rounded-lg bg-limeaccent px-3 py-1.5 text-xs font-bold text-black hover:brightness-110 transition">
+          Record 10s Reel (.webm)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <main class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
+
+    <!-- Left Column: Live 9:16 Preview -->
+    <section class="flex flex-col items-center lg:col-span-5">
+      <div class="w-full max-w-[340px]">
+        <div class="mb-3 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Live 9:16 Preview</span>
+          <button onclick="replayPreview()" class="flex items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-cyanaccent hover:border-cyanaccent transition">
+            ▶ Replay 10s
+          </button>
+        </div>
+
+        <!-- 9:16 Black Tweet Card -->
+        <div id="reelContainer" class="reel-frame relative flex w-full flex-col justify-center overflow-hidden rounded-2xl px-7 py-10">
+          <div id="reelCardContent" class="flex flex-col transition-opacity duration-300">
+            <!-- Header -->
+            <div class="mb-6 flex items-center gap-3.5">
+              <img id="previewAvatar"
+                src="assets/avatar.jpg"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+                alt="Aviral Pathak"
+                class="h-12 w-12 rounded-full object-cover ring-1 ring-white/15" />
+              <div id="avatarFallback" class="hidden h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-sm font-bold text-limeaccent ring-1 ring-white/15">
+                AP
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="truncate text-[15px] font-bold text-white">Aviral Pathak</span>
+                  <!-- Verified Blue Badge -->
+                  <svg class="h-4 w-4 shrink-0 text-[#1d9bf0]" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+                    <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/>
+                  </svg>
+                </div>
+                <p class="text-[13px] text-neutral-400">@aviral_pathak_</p>
+              </div>
+            </div>
+
+            <!-- Quote Text -->
+            <p id="previewText" class="whitespace-pre-line text-[19px] leading-[1.45] font-normal text-neutral-100">
+              The real challenge isn't finding more hours in the day.
+
+It's protecting the two hours where your brain actually refuses to negotiate with distractions.
+            </p>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
+            <div id="previewProgress" class="h-full w-0 bg-limeaccent transition-all duration-100"></div>
+          </div>
+        </div>
+
+        <!-- Assets Controls -->
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <label class="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-900/60 p-2.5 text-center hover:border-cyanaccent transition">
+            <span class="text-[11px] font-semibold text-white">Avatar Image</span>
+            <span class="text-[10px] text-slate-400">assets/avatar.jpg</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+          </label>
+          <label class="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-900/60 p-2.5 text-center hover:border-limeaccent transition">
+            <span class="text-[11px] font-semibold text-white">Audio Track</span>
+            <span id="audioLabel" class="text-[10px] text-slate-400 truncate max-w-full">assets/music.mp3</span>
+            <input type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)" />
+          </label>
+        </div>
+
+        <audio id="bgAudio" src="assets/music.mp3" preload="auto"></audio>
+        <p id="statusMsg" class="mt-2.5 min-h-[18px] text-center text-[11px] text-slate-400"></p>
+      </div>
+    </section>
+
+    <!-- Right Column: Queue Editor & Automation Status -->
+    <section class="flex flex-col gap-5 lg:col-span-7">
+
+      <!-- Add / Edit Quote Card -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Add Quote to Queue</h2>
+          <span class="text-[11px] text-slate-400">Syncs to local browser until exported</span>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="mb-1 block text-xs font-medium text-slate-300">Quote Text (press Enter for paragraph breaks)</label>
+            <textarea id="newQuoteText" rows="4" placeholder="Write a sharp, punchy quote..."
+              class="w-full rounded-xl border border-slate-700 bg-pitch px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-limeaccent focus:outline-none"></textarea>
+          </div>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-300">Instagram Caption & Hashtags</label>
+              <input id="newQuoteCaption" type="text" placeholder="Focus is a moat. #AviralPathak"
+                class="w-full rounded-xl border border-slate-700 bg-pitch px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyanaccent focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-300">Source / Book</label>
+              <select id="newQuoteSource"
+                class="w-full rounded-xl border border-slate-700 bg-pitch px-3.5 py-2 text-sm text-white focus:border-cyanaccent focus:outline-none">
+                <option value="Why You Can't Pay Attention">Why You Can't Pay Attention</option>
+                <option value="How to Speak with Confidence">How to Speak with Confidence</option>
+                <option value="Practical Life Skills for Students">Practical Life Skills for Students</option>
+                <option value="The Unwritten Rules">The Unwritten Rules</option>
+                <option value="Original Thought">Original Thought</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="addQuote()" class="rounded-xl bg-cyanaccent px-4 py-2 text-xs font-bold text-black hover:brightness-110 transition">
+              + Add to Queue
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quotes Queue Table -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">Daily Queue (<span id="queueCount">0</span> quotes)</h2>
+            <p class="text-[11px] text-slate-400">Click any quote to load it into the 9:16 preview</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="cursor-pointer rounded-lg border border-slate-700 bg-pitch px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:border-cyanaccent hover:text-white transition">
+              Import quotes.json
+              <input type="file" accept=".json" class="hidden" onchange="importQuotesJson(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div id="quotesList" class="max-h-[340px] space-y-2.5 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- GitHub Actions & Meta Secrets Reference -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-5">
+        <h2 class="mb-2 text-sm font-bold text-white">GitHub Actions Pipeline Checklist</h2>
+        <div class="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+          <div class="rounded-xl border border-slate-800 bg-pitch p-3">
+            <p class="font-semibold text-limeaccent">1. Required GitHub Secrets</p>
+            <ul class="mt-1.5 space-y-1 font-mono text-[11px] text-slate-300">
+              <li>• IG_USER_ID</li>
+              <li>• IG_ACCESS_TOKEN</li>
+              <li>• GDRIVE_SERVICE_ACCOUNT_JSON</li>
+              <li>• GDRIVE_FOLDER_ID</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-pitch p-3">
+            <p class="font-semibold text-cyanaccent">2. Daily Schedule & Assets</p>
+            <ul class="mt-1.5 space-y-1 text-[11px] text-slate-300">
+              <li>• Cron: <span class="font-mono text-white">30 13 * * *</span> (7:00 PM IST)</li>
+              <li>• Avatar: <span class="font-mono text-white">assets/avatar.jpg</span></li>
+              <li>• Audio: <span class="font-mono text-white">assets/music.mp3</span></li>
+              <li>• Output: <span class="font-mono text-white">reels/aviral_quote_YYYY-MM-DD.mp4</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Hidden Offscreen Canvas for Local 1080x1920 Video Export -->
+  <canvas id="exportCanvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <script>
+    const DEFAULT_QUOTES = [
+      {
+        id: 1,
+        text: "The real challenge isn't finding more hours in the day.\n\nIt's protecting the two hours where your brain actually refuses to negotiate with distractions.",
+        caption: "Focus is a moat. #DeepWork #WhyYouCantPayAttention #AviralPathak",
+        source: "Why You Can't Pay Attention",
+        posted: false
+      },
+      {
+        id: 2,
+        text: "Confidence doesn't come from memorizing better words.\n\nIt comes from keeping the tiny promises you make to yourself when nobody is watching.",
+        caption: "Real confidence is built in private. #HowToSpeakWithConfidence #AviralPathak",
+        source: "How to Speak with Confidence",
+        posted: false
+      },
+      {
+        id: 3,
+        text: "College teaches you how to pass exams.\n\nReal life rewards the person who can solve an ambiguous problem before anyone assigns it to them.",
+        caption: "Nobody hands you a syllabus after graduation. #PracticalLifeSkills #AviralPathak",
+        source: "Practical Life Skills for Students",
+        posted: false
+      },
+      {
+        id: 4,
+        text: "Your phone isn't stealing your attention.\n\nYou're handing it over every time boredom feels slightly uncomfortable.",
+        caption: "Sit with the boredom. That's where original ideas live. #Focus #AviralPathak",
+        source: "Why You Can't Pay Attention",
+        posted: false
+      },
+      {
+        id: 5,
+        text: "Stop trying to sound smart in the room.\n\nAsk the one clear question everyone else is too afraid to ask.",
+        caption: "Clarity beats vocabulary every time. #Communication #AviralPathak",
+        source: "How to Speak with Confidence",
+        posted: false
+      }
+    ];
+
+    let quotes = [];
+    let activeQuoteId = 1;
+    let progressTimer = null;
+    let customAvatarDataUrl = null;
+
+    async function init() {
+      const saved = localStorage.getItem('aviral_reel_quotes');
+      if (saved) {
+        try { quotes = JSON.parse(saved); } catch { quotes = [...DEFAULT_QUOTES]; }
+      } else {
+        try {
+          const res = await fetch('quotes.json', { cache: 'no-store' });
+          if (res.ok) {
+            quotes = await res.json();
+          } else {
+            quotes = [...DEFAULT_QUOTES];
+          }
+        } catch {
+          quotes = [...DEFAULT_QUOTES];
+        }
+      }
+      if (quotes.length > 0) activeQuoteId = quotes[0].id;
+      renderQuotes();
+      selectQuote(activeQuoteId);
+    }
+
+    function saveLocal() {
+      localStorage.setItem('aviral_reel_quotes', JSON.stringify(quotes));
+    }
+
+    function renderQuotes() {
+      const container = document.getElementById('quotesList');
+      document.getElementById('queueCount').textContent = quotes.length;
+      container.innerHTML = '';
+
+      quotes.forEach((q) => {
+        const isActive = q.id === activeQuoteId;
+        const card = document.createElement('div');
+        card.className = `group cursor-pointer rounded-xl border p-3.5 transition ${
+          isActive
+            ? 'border-limeaccent bg-limeaccent/5'
+            : 'border-slate-800 bg-pitch hover:border-slate-600'
+        }`;
+        card.onclick = () => selectQuote(q.id);
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="mb-1 flex flex-wrap items-center gap-1.5">
+                <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-cyanaccent">${escapeHtml(q.source || 'Original')}</span>
+                ${q.posted ? '<span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-400">Posted</span>' : '<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-400">Pending</span>'}
+              </div>
+              <p class="line-clamp-2 text-xs leading-relaxed text-slate-200">${escapeHtml(q.text)}</p>
+              <p class="mt-1 truncate text-[11px] text-slate-500">${escapeHtml(q.caption || '')}</p>
+            </div>
+            <div class="flex shrink-0 items-center gap-1">
+              <button onclick="event.stopPropagation(); togglePosted(${q.id})" title="Toggle posted status"
+                class="rounded-md border border-slate-700 px-2 py-1 text-[10px] text-slate-300 hover:border-emerald-400 hover:text-emerald-400">
+                ${q.posted ? 'Undo' : 'Mark ✓'}
+              </button>
+              <button onclick="event.stopPropagation(); deleteQuote(${q.id})" title="Delete quote"
+                class="rounded-md border border-slate-700 px-2 py-1 text-[10px] text-slate-400 hover:border-rose-400 hover:text-rose-400">
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectQuote(id) {
+      activeQuoteId = id;
+      const q = quotes.find(item => item.id === id);
+      if (q) {
+        document.getElementById('previewText').textContent = q.text;
+      }
+      renderQuotes();
+    }
+
+    function addQuote() {
+      const text = document.getElementById('newQuoteText').value.trim();
+      const caption = document.getElementById('newQuoteCaption').value.trim();
+      const source = document.getElementById('newQuoteSource').value;
+      if (!text) return setStatus('Enter quote text first.');
+
+      const nextId = quotes.length ? Math.max(...quotes.map(q => q.id)) + 1 : 1;
+      quotes.push({ id: nextId, text, caption, source, posted: false });
+      document.getElementById('newQuoteText').value = '';
+      document.getElementById('newQuoteCaption').value = '';
+      saveLocal();
+      selectQuote(nextId);
+      setStatus('Added quote to queue. Remember to export quotes.json to sync with GitHub.');
+    }
+
+    function togglePosted(id) {
+      const q = quotes.find(item => item.id === id);
+      if (!q) return;
+      q.posted = !q.posted;
+      if (q.posted) q.posted_date = new Date().toISOString().slice(0, 10);
+      saveLocal();
+      renderQuotes();
+    }
+
+    function deleteQuote(id) {
+      quotes = quotes.filter(item => item.id !== id);
+      if (activeQuoteId === id && quotes.length) activeQuoteId = quotes[0].id;
+      saveLocal();
+      renderQuotes();
+      if (quotes.length) selectQuote(activeQuoteId);
+    }
+
+    function replayPreview() {
+      const el = document.getElementById('reelCardContent');
+      const bar = document.getElementById('previewProgress');
+      const audio = document.getElementById('bgAudio');
+
+      el.classList.remove('fade-reel');
+      void el.offsetWidth; // trigger reflow
+      el.classList.add('fade-reel');
+
+      clearInterval(progressTimer);
+      bar.style.width = '0%';
+      const start = Date.now();
+      const durationMs = 10000;
+
+      if (audio.src) {
+        audio.currentTime = 0;
+        audio.volume = 0;
+        audio.play().catch(() => {});
+      }
+
+      progressTimer = setInterval(() => {
+        const elapsed = Date.now() - start;
+        const pct = Math.min(100, (elapsed / durationMs) * 100);
+        bar.style.width = pct + '%';
+
+        // Audio fade in / fade out (1s each)
+        if (!audio.paused) {
+          if (elapsed < 1000) audio.volume = Math.min(1, elapsed / 1000);
+          else if (elapsed > 9000) audio.volume = Math.max(0, (10000 - elapsed) / 1000);
+          else audio.volume = 1;
+        }
+
+        if (elapsed >= durationMs) {
+          clearInterval(progressTimer);
+          audio.pause();
+          audio.currentTime = 0;
+        }
+      }, 50);
+    }
+
+    function handleAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        customAvatarDataUrl = ev.target.result;
+        const img = document.getElementById('previewAvatar');
+        img.src = customAvatarDataUrl;
+        img.style.display = 'block';
+        document.getElementById('avatarFallback').style.display = 'none';
+        setStatus('Avatar loaded into preview.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAudioUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById('bgAudio').src = url;
+      document.getElementById('audioLabel').textContent = file.name;
+      setStatus(`Audio loaded: ${file.name}`);
+    }
+
+    function downloadQuotesJson() {
+      const blob = new Blob([JSON.stringify(quotes, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'quotes.json';
+      a.click();
+      setStatus('Exported quotes.json — replace it in your GitHub repo.');
+    }
+
+    function importQuotesJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed)) {
+            quotes = parsed;
+            saveLocal();
+            if (quotes.length) selectQuote(quotes[0].id);
+            setStatus(`Imported ${quotes.length} quotes.`);
+          }
+        } catch {
+          setStatus('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function downloadWebmReel() {
+      const btn = document.getElementById('exportVideoBtn');
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const q = quotes.find(item => item.id === activeQuoteId);
+      if (!q) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Recording 10s...';
+      setStatus('Rendering 1080×1920 Reel locally (10 seconds)...');
+
+      // Load avatar image if available
+      const avatarImg = document.getElementById('previewAvatar');
+      const hasAvatar = avatarImg && avatarImg.complete && avatarImg.naturalWidth > 0 && avatarImg.style.display !== 'none';
+
+      const stream = canvas.captureStream(30);
+      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+      const chunks = [];
+      recorder.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `aviral_quote_${new Date().toISOString().slice(0, 10)}.webm`;
+        a.click();
+        btn.disabled = false;
+        btn.textContent = 'Record 10s Reel (.webm)';
+        setStatus('10s Reel downloaded (.webm).');
+      };
+
+      recorder.start();
+      const durationMs = 10000;
+      const startTime = performance.now();
+
+      function wrapText(text, maxWidth) {
+        const paragraphs = text.split('\n');
+        const lines = [];
+        ctx.font = '400 52px Inter, system-ui, sans-serif';
+        paragraphs.forEach(p => {
+          if (!p.trim()) { lines.push(''); return; }
+          const words = p.split(' ');
+          let line = '';
+          for (let i = 0; i < words.length; i++) {
+            const test = line ? line + ' ' + words[i] : words[i];
+            if (ctx.measureText(test).width > maxWidth && line) {
+              lines.push(line);
+              line = words[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+        });
+        return lines;
+      }
+
+      function drawFrame(now) {
+        const elapsed = now - startTime;
+        let alpha = 1;
+        if (elapsed < 1000) alpha = elapsed / 1000;
+        else if (elapsed > 9000) alpha = Math.max(0, (10000 - elapsed) / 1000);
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        const marginX = 110;
+        const lines = wrapText(q.text, 1080 - marginX * 2);
+        const lineH = 74;
+        const totalH = 128 + 64 + lines.length * lineH;
+        const startY = (1920 - totalH) / 2 - 40;
+
+        // Avatar circle
+        if (hasAvatar) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(marginX + 64, startY + 64, 64, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(avatarImg, marginX, startY, 128, 128);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = '#1e293b';
+          ctx.beginPath();
+          ctx.arc(marginX + 64, startY + 64, 64, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Name & badge
+        const nameX = marginX + 158;
+        ctx.fillStyle = '#f5f5f5';
+        ctx.font = '700 42px Inter, system-ui, sans-serif';
+        ctx.fillText('Aviral Pathak', nameX, startY + 54);
+        const nameW = ctx.measureText('Aviral Pathak').width;
+
+        ctx.fillStyle = '#1d9bf0';
+        ctx.beginPath();
+        ctx.arc(nameX + nameW + 32, startY + 40, 17, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(nameX + nameW + 24, startY + 40);
+        ctx.lineTo(nameX + nameW + 30, startY + 46);
+        ctx.lineTo(nameX + nameW + 41, startY + 34);
+        ctx.stroke();
+
+        // Handle
+        ctx.fillStyle = '#9ca3af';
+        ctx.font = '400 34px Inter, system-ui, sans-serif';
+        ctx.fillText('@aviral_pathak_', nameX, startY + 102);
+
+        // Quote text
+        ctx.fillStyle = '#f5f5f5';
+        ctx.font = '400 52px Inter, system-ui, sans-serif';
+        let curY = startY + 128 + 64 + 40;
+        lines.forEach(l => {
+          if (l) ctx.fillText(l, marginX, curY);
+          curY += lineH;
+        });
+
+        ctx.restore();
+
+        if (elapsed < durationMs) {
+          requestAnimationFrame(drawFrame);
+        } else {
+          recorder.stop();
+        }
+      }
+
+      requestAnimationFrame(drawFrame);
+    }
+
+    function setStatus(msg) {
+      document.getElementById('statusMsg').textContent = msg;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    init();
+  </script>
+</body>
+</html>
